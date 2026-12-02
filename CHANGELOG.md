@@ -20,5 +20,6 @@ und [Semantic Versioning](https://semver.org/lang/de/). Vor 1.0 kann sich der Fu
 
 ### Fixed
 
+- **Darlehen:** Die Überschrift „Abweichung zum Bankauszug“ hat jetzt ausreichenden Kontrast (WCAG 2.2 AA).
 - **Sicherheit:** Die Content-Security-Policy kommt als Meta-Tag mit Hashes statt als Header; vorher blockierte sie die Hydration, und die App blieb im Deployment ohne Interaktion.
 - **CI:** Der E2E-Server startet mit `astro preview`.
