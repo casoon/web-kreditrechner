@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Über & Datenschutz — Finanzierungsstudio">
+  <main id="main-content" class="max-w-3xl mx-auto px-5 py-10 space-y-6">
+    <a href="/" class="text-sm font-semibold underline" style="color: var(--color-tilgung);">
+      ← Zurück zum Finanzierungsstudio
+    </a>
+
+    <h1 class="text-3xl font-bold tracking-tight">Über dieses Projekt & Datenschutz</h1>
+
+    <section class="fs-card p-6 space-y-3">
+      <h2 class="text-lg font-semibold">Datenschutz ohne Kompromisse</h2>
+      <ul class="list-disc pl-5 text-sm space-y-1.5" style="color: var(--color-muted);">
+        <li>Keine Übertragung von Finanzdaten an externe Server oder APIs.</li>
+        <li>Keine Analyse-, Tracking- oder Werbedienste.</li>
+        <li>Keine extern geladenen Schriftarten oder CDNs zur Laufzeit.</li>
+        <li>Lokale Speicherung ausschließlich in IndexedDB im eigenen Browser.</li>
+        <li>Vollständiger JSON-Export (optional AES-256-GCM verschlüsselt) und CSV-Export.</li>
+      </ul>
+    </section>
+
+    <section class="fs-card p-6 space-y-3">
+      <h2 class="text-lg font-semibold">Grenzen der Modellrechnung</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--color-muted);">
+        Finanzierungsstudio ist ein eigenständiges Planungswerkzeug für private Finanzierungen. Es stellt keine verbindliche Kreditabrechnung, kein Kreditangebot und keine individuelle Finanz- oder Steuerberatung dar. Zukünftige Zinssätze und Kapitalmarktrenditen sind frei wählbare Szenarioannahmen.
+      </p>
+    </section>
+  </main>
+</BaseLayout>

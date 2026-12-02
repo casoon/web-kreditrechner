@@ -1,0 +1,41 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '../styles/app.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Finanzierungsstudio — Kredit- & Anschlussfinanzierungssimulator',
+  description = 'Interaktiver, datenschutzfreundlicher Kredit- und Anschlussfinanzierungssimulator für langfristige private Finanzplanung. 100 % lokal im Browser.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/vendor/chartlet.css" />
+    <script is:inline>
+      try {
+        const stored = localStorage.getItem('fs-theme');
+        if (stored === 'dark' || (stored === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+    <slot />
+  </body>
+</html>

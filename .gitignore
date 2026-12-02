@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Cache
+.cache/
+.turbo/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+
+# Local concept and private source notes
+/plan/
+
+# Wrangler
+.wrangler/
+
+# Local agent and design notes, not part of the published project
+CLAUDE.md
+DESIGN.md
+PRODUCT.md
+.claude/
+.serena/
+
+# Bundled vendor assets, synced from pinned packages
+apps/web/public/vendor/

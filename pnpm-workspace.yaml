@@ -1,0 +1,35 @@
+packages:
+  - "apps/*"
+
+catalog:
+  # Astro & Svelte (aligned with web-solarrechner)
+  astro: ^7.4.13
+  "@astrojs/check": ^0.9.12
+  "@astrojs/svelte": ^9.1.6
+  svelte: ^5.59.2
+
+  # Tailwind v4
+  tailwindcss: ^4.1.18
+  "@tailwindcss/vite": ^4.1.18
+
+  # Financial math & validation
+  decimal.js: ^10.6.0
+  zod: ^4.3.6
+
+  # Visualization, tables & PDF (Casoon stack)
+  "@casoon/chartlet": 0.28.0
+  "@casoon/opengrid": 0.20.2
+  "@casoon/lightweight-pdf": 0.3.1
+
+  # Fonts (self-hosted, zero external requests)
+  "@fontsource/inter": ^5.2.8
+
+  # Testing, linting & types
+  "@axe-core/playwright": ^4.11.0
+  "@biomejs/biome": ^2.3.14
+  "@types/node": ^24.0.0
+  typescript: ^5.9.3
+  vitest: ^4.0.18
+
+  # Deployment
+  wrangler: ^4.168.0

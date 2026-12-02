@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Rechenweg & Methodik — Finanzierungsstudio">
+  <main id="main-content" class="max-w-3xl mx-auto px-5 py-10 space-y-6">
+    <a href="/" class="text-sm font-semibold underline" style="color: var(--color-tilgung);">
+      ← Zurück zum Finanzierungsstudio
+    </a>
+
+    <h1 class="text-3xl font-bold tracking-tight">Rechenweg & Finanzmathematische Methodik</h1>
+    <p class="text-base leading-relaxed" style="color: var(--color-muted);">
+      Alle Berechnungen erfolgen deterministisch in <code>Decimal.js</code> mit 28 signifikanten Stellen und dokumentierter periodischer Cent-Rundung. Die Berechnungslogik ist vollständig von der Benutzeroberfläche getrennt.
+    </p>
+
+    <section class="fs-card p-6 space-y-3">
+      <h2 class="text-lg font-semibold">1. Periodische Zins- und Tilgungsrechnung</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--color-muted);">
+        Maßgeblich für jede Periode ist der <strong>nominale Sollzinssatz</strong> (nicht der effektive Jahreszins). Im Standardmodus <code>monthly_12</code> ergibt sich der Zinsanteil einer Monatsrate aus <code>Restschuld × Sollzins / 12</code>, gerundet auf ganze Cent (<code>ROUND_HALF_UP</code>).
+      </p>
+      <p class="text-sm leading-relaxed" style="color: var(--color-muted);">
+        Die reguläre Tilgung entspricht der Differenz aus Monatsrate und Zinsanteil, begrenzt auf die verbleibende Restschuld (abweichende Schlussrate, keine negativen Restschulden). Sondertilgungen reduzieren die Restschuld zum jeweiligen Ereignisdatum.
+      </p>
+    </section>
+
+    <section class="fs-card p-6 space-y-3">
+      <h2 class="text-lg font-semibold">2. Datenqualität & Bank-Restschuld</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--color-muted);">
+        Fehlende Eingaben werden nur dort ergänzt, wo sie mathematisch eindeutig sind (z. B. <code>Sollzins = Monatsrate × 12 / Darlehensbetrag − anfängliche Tilgung</code>) und als <em>Abgeleitet</em> gekennzeichnet. Eine bestätigte Bank-Restschuld mit Stichtag überschreibt die modellierte Restschuld ab diesem Datum; die Abweichung wird transparent ausgewiesen.
+      </p>
+    </section>
+
+    <section class="fs-card p-6 space-y-3">
+      <h2 class="text-lg font-semibold">3. Anschlussfinanzierung, Szenarien & Rückwärtsrechnung</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--color-muted);">
+        Umschuldungen und Zusammenführungen werden als strukturelle Veränderung der Finanzierung behandelt und nicht als zusätzliche Tilgung ausgewiesen. Für Zielplanungen nutzt die Engine geschlossene Formeln (z. B. <code>Zielrestschuld = Max. Monatszinsen × 12 / Sollzins</code>) sowie numerische Bisektion über die echte Perioden-Engine.
+      </p>
+    </section>
+  </main>
+</BaseLayout>

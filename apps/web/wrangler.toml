@@ -1,0 +1,14 @@
+name = "web-kreditrechner"
+workers_dev = false
+preview_urls = false
+compatibility_date = "2026-10-26"
+
+[[routes]]
+pattern = "kreditrechner.casoon.de"
+custom_domain = true
+
+# Static Astro build; _headers in dist sets the security headers.
+[assets]
+directory = "./dist"
+html_handling = "force-trailing-slash"
+not_found_handling = "404-page"

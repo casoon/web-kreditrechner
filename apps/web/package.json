@@ -1,0 +1,35 @@
+{
+  "name": "@kreditrechner/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/sync-assets.mjs",
+    "dev": "astro dev",
+    "build": "node scripts/sync-assets.mjs && astro build",
+    "preview": "astro preview",
+    "type-check": "astro check && tsc --noEmit",
+    "test:unit": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist .astro node_modules/.vite"
+  },
+  "dependencies": {
+    "@astrojs/svelte": "catalog:",
+    "@casoon/chartlet": "catalog:",
+    "@casoon/lightweight-pdf": "catalog:",
+    "@casoon/opengrid": "catalog:",
+    "@fontsource/inter": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "astro": "catalog:",
+    "decimal.js": "catalog:",
+    "svelte": "catalog:",
+    "tailwindcss": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@astrojs/check": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
