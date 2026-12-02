@@ -21,7 +21,7 @@ test.describe('Finanzierungsstudio E2E & Accessibility', () => {
     // Global Stichtag update
     const dateInput = page.getByLabel('Datum:');
     await dateInput.fill('2032-12-31');
-    await expect(page.getByText('166.551 €')).toBeVisible();
+    await expect(page.getByText('166.067 €')).toBeVisible();
 
     // 02 / Darlehen + Tilgungspläne
     await page.getByRole('button', { name: 'Darlehen', exact: true }).click();

@@ -26,7 +26,7 @@ describe('Refinancing simulator', () => {
       kind: 'prolongation',
       mode: 'keep_payment',
       refinanceDate: '2027-11-30',
-      balanceAtDate: 34525.0,
+      balanceAtDate: 34525.84,
       previousNominalRate: 0.015,
       previousMonthlyPayment: 214.32,
       newNominalRate: 0.035,
@@ -40,7 +40,7 @@ describe('Refinancing simulator', () => {
     expect(res.newMonthlyInterest).toBeCloseTo(100.7, 1);
     expect(res.newMonthlyRepayment).toBeCloseTo(113.62, 1);
     expect(res.insufficientPayment).toBe(false);
-    expect(Math.abs((res.balanceAtHorizon ?? 0) - 26815.58)).toBeLessThanOrEqual(250);
+    expect(Math.abs((res.balanceAtHorizon ?? 0) - 26817)).toBeLessThanOrEqual(250);
   });
 
   it('supports full redemption and zero future interest', () => {
@@ -48,12 +48,12 @@ describe('Refinancing simulator', () => {
       kind: 'full_redemption',
       mode: 'keep_payment',
       refinanceDate: '2027-11-01',
-      balanceAtDate: 34525.0,
+      balanceAtDate: 34525.84,
       previousNominalRate: 0.015,
       previousMonthlyPayment: 214.32,
       newNominalRate: 0.035,
       fixedRateMonths: 0,
-      oneTimeRedemption: 34525.0,
+      oneTimeRedemption: 34525.84,
       refinancingFees: 0,
     });
     expect(res.newPrincipal).toBe(0);
@@ -65,16 +65,16 @@ describe('Refinancing simulator', () => {
 describe('Interest risk & scenarios', () => {
   it('computes tipping point rate and 2033 interest risk matrix', () => {
     const analysis = calculateInterestRiskAnalysis({
-      balanceAtDate: 166550.76,
+      balanceAtDate: 166067,
       startDate: '2033-01-31',
       currentMonthlyPayment: 934.57,
       baselineMonthlyInterest: 300.0,
       rates: [0.025, 0.04, 0.05, 0.08],
     });
 
-    expect(analysis.tippingPointRate).toBeCloseTo(0.0673, 3);
+    expect(analysis.tippingPointRate).toBeCloseTo(0.0675, 3);
     const row4 = analysis.matrix.find((r) => r.nominalRate === 0.04);
-    expect(row4?.monthlyInterest).toBeCloseTo(555.17, 1);
+    expect(row4?.monthlyInterest).toBeCloseTo(553.56, 1);
     expect(row4?.rateInsufficient).toBe(false);
 
     const row8 = analysis.matrix.find((r) => r.nominalRate === 0.08);

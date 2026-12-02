@@ -16,41 +16,39 @@ describe('Financial engine reference tests', () => {
   const kfw = projectResult.loanResults['loan-kfw'];
   const privat = projectResult.loanResults['loan-privat'];
 
-  it('matches Hauptdarlehen balance after 107 and 180 payments within cent-rounding tolerance', () => {
-    expect(haupt).toBeDefined();
-    const p107 = haupt?.periods[106];
-    const p180 = haupt?.periods[179];
+  it('reproduces the confirmed bank balances (Haupt 31.12.2024, KfW 30.06.2026)', () => {
+    const haupt85 = haupt?.periods[84];
+    expect(haupt85?.date).toBe('2024-12-31');
+    expect(haupt?.bankSnapshotDeviation?.modeledBalance).toBeCloseTo(182284.42, 2);
+    expect(haupt?.bankSnapshotDeviation?.difference).toBe(0);
 
-    expect(p107?.date).toBe('2026-11-30');
-    expect(Math.abs((p107?.closingBalance ?? 0) - 173026.95)).toBeLessThanOrEqual(0.5);
-
-    expect(p180?.date).toBe('2032-12-31');
-    expect(Math.abs((p180?.closingBalance ?? 0) - 139735.18)).toBeLessThanOrEqual(0.5);
+    expect(kfw?.bankSnapshotDeviation?.bankBalance).toBe(37235.56);
+    expect(Math.abs(kfw?.bankSnapshotDeviation?.difference ?? 1)).toBeLessThanOrEqual(0.85);
+    const jul = kfw?.periods.find((p) => p.date === '2026-07-31');
+    expect(jul?.interest).toBe(46.54);
   });
 
-  it('matches KfW balance after 85, 96, and 96+62 payments (at 3.50%)', () => {
-    expect(kfw).toBeDefined();
-    const p85 = kfw?.periods[84];
-    const p96 = kfw?.periods[95];
-    const p158 = kfw?.periods[157];
+  it('matches the report balances for November 2026, October 2027, and end of 2032', () => {
+    const at = (res: typeof haupt, date: string) =>
+      res?.periods.find((p) => p.date === date)?.closingBalance ?? 0;
 
-    expect(p85?.date).toBe('2026-11-30');
-    expect(Math.abs((p85?.closingBalance ?? 0) - 36393.76)).toBeLessThanOrEqual(0.5);
-
-    expect(p96?.date).toBe('2027-10-31');
-    expect(Math.abs((p96?.closingBalance ?? 0) - 34525.0)).toBeLessThanOrEqual(0.5);
-
-    expect(p158?.date).toBe('2032-12-31');
-    expect(p158?.nominalRate).toBeCloseTo(0.035, 6);
-    expect(Math.abs((p158?.closingBalance ?? 0) - 26815.58)).toBeLessThanOrEqual(0.5);
+    expect(Math.abs(at(haupt, '2026-11-30') - 172598)).toBeLessThanOrEqual(1);
+    expect(Math.abs(at(kfw, '2026-11-30') - 36395)).toBeLessThanOrEqual(1);
+    expect(Math.abs(at(kfw, '2027-10-31') - 34525.84)).toBeLessThanOrEqual(0.1);
+    expect(Math.abs(at(haupt, '2032-12-31') - 139250)).toBeLessThanOrEqual(1);
+    expect(Math.abs(at(kfw, '2032-12-31') - 26817)).toBeLessThanOrEqual(1);
+    expect(kfw?.periods.find((p) => p.date === '2032-12-31')?.nominalRate).toBeCloseTo(0.035, 6);
   });
 
-  it('matches combined remaining balance at the start of 2033 and monthly interest at 4.00%', () => {
+  it('matches remaining balance today and at the start of 2033', () => {
+    const today = getStichtagSnapshot(demo, projectResult, '2026-12-02');
+    expect(Math.abs(today.remainingBalance - 208993)).toBeLessThanOrEqual(1);
+    expect(Math.abs(today.repaidCapital - 71007)).toBeLessThanOrEqual(1);
+
     const snap2032 = getStichtagSnapshot(demo, projectResult, '2032-12-31');
-    expect(Math.abs(snap2032.remainingBalance - 166550.76)).toBeLessThanOrEqual(1.0);
-
+    expect(Math.abs(snap2032.remainingBalance - 166067)).toBeLessThanOrEqual(1);
     const monthlyInterestAt4Pct = (snap2032.remainingBalance * 0.04) / 12;
-    expect(Math.abs(monthlyInterestAt4Pct - 555.17)).toBeLessThanOrEqual(0.05);
+    expect(Math.abs(monthlyInterestAt4Pct - 554)).toBeLessThanOrEqual(0.5);
   });
 
   it('does not fabricate historical interest for paid-off summary-only private loan', () => {

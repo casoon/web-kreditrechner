@@ -2,7 +2,7 @@ import { type FinancingProject, FinancingProjectSchema } from './types.ts';
 
 /**
  * Optional demo projects, kept strictly separate from the calculation engine.
- * The Eigenheim project uses the reference data set from the original project brief;
+ * The Eigenheim project uses the data from the financing report of 02.12.2026;
  * all other projects use invented figures.
  */
 const NOW = '2026-12-02T09:00:00.000Z';
@@ -22,9 +22,9 @@ function baseline(): FinancingProject['scenarios'] {
 }
 
 /**
- * Eigenheim mit Hauptdarlehen, KfW-Wohneigentum und getilgtem Privatdarlehen.
- * Eckdaten und Referenzwerte stammen aus dem ursprünglichen Projektauftrag
- * (Abschnitt „Beispieldatensatz und Referenzberechnungen“).
+ * Eigenheim mit Hauptdarlehen, KfW 124 und getilgtem Privatdarlehen.
+ * Eckdaten aus dem Finanzierungsreport vom 02.12.2026: Finanzierungsplan 2017,
+ * Bank-Saldo Hauptdarlehen 31.12.2024, KfW-Saldo 30.06.2026.
  */
 export function createDemoProject(): FinancingProject {
   return FinancingProjectSchema.parse({
@@ -32,7 +32,7 @@ export function createDemoProject(): FinancingProject {
     name: 'Eigenheim mit KfW (Demo)',
     category: 'real_estate',
     description:
-      'Hauptdarlehen seit 2018, KfW-Wohneigentum seit 2019, Privatdarlehen bereits getilgt. Anschlussfinanzierung ab Januar 2033.',
+      'Kauf 2017: Hauptdarlehen mit Tilgung seit Dezember 2017, KfW 124 seit November 2019, Privatdarlehen bereits getilgt. KfW-Prolongation ab November 2027, Anschlussfinanzierung ab Januar 2033.',
     monthlyBudget: 1100,
     targetDebtFreeDate: '2049-12-31',
     loans: [
@@ -44,7 +44,9 @@ export function createDemoProject(): FinancingProject {
         status: 'active',
         historicalScheduleMode: 'full',
         principal: 215000,
-        firstPaymentDate: '2018-01-31',
+        contractDate: '2017-10-04',
+        repaymentStartDate: '2017-12-31',
+        firstPaymentDate: '2017-12-31',
         nominalRate: 0.0202,
         initialRepaymentRate: 0.02,
         monthlyPayment: 720.25,
@@ -53,6 +55,11 @@ export function createDemoProject(): FinancingProject {
         specialRepaymentRight: {
           enabled: true,
           maxAnnualPercent: 0.05,
+        },
+        bankSnapshot: {
+          date: '2024-12-31',
+          balance: 182284.42,
+          sourceNote: 'Saldenmitteilung der Bank vom 25.02.2025',
         },
         events: [
           {
@@ -67,15 +74,15 @@ export function createDemoProject(): FinancingProject {
         ],
         provenance: {
           principal: 'confirmed',
-          nominalRate: 'confirmed',
+          nominalRate: 'derived',
           monthlyPayment: 'confirmed',
-          firstPaymentDate: 'confirmed',
-          fixedRateEndDate: 'confirmed',
+          firstPaymentDate: 'derived',
+          fixedRateEndDate: 'planned',
         },
       },
       {
         id: 'loan-kfw',
-        name: 'KfW-Wohneigentum',
+        name: 'KfW-Wohneigentum (124)',
         lender: 'KfW',
         type: 'kfw',
         status: 'active',
@@ -87,6 +94,11 @@ export function createDemoProject(): FinancingProject {
         monthlyPayment: 214.32,
         fixedRateEndDate: '2027-10-31',
         paymentInterval: 'monthly',
+        bankSnapshot: {
+          date: '2026-06-30',
+          balance: 37235.56,
+          sourceNote: 'KfW-Kontoauszug vom 30.09.2026 (Anfangssaldo 30.06.2026)',
+        },
         events: [
           {
             id: 'ev-kfw-2027',
@@ -110,7 +122,7 @@ export function createDemoProject(): FinancingProject {
         ],
         provenance: {
           principal: 'confirmed',
-          nominalRate: 'confirmed',
+          nominalRate: 'derived',
           monthlyPayment: 'confirmed',
           firstPaymentDate: 'confirmed',
           fixedRateEndDate: 'confirmed',

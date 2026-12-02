@@ -36,7 +36,7 @@ describe('PDF report', () => {
     if (!demo) throw new Error('demo missing');
     const rows = yearlyProjectRows(calculateProjectSchedule(demo));
     const y2032 = rows.find((r) => r.year === '2032');
-    expect(Math.abs((y2032?.balance ?? 0) - 166550.76)).toBeLessThanOrEqual(1);
+    expect(Math.abs((y2032?.balance ?? 0) - 166067)).toBeLessThanOrEqual(1);
     expect(y2032?.payments).toBeCloseTo(12 * 934.57, 0);
   });
 });

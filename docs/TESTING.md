@@ -5,7 +5,7 @@
 Ausführung: `pnpm test:unit`
 
 - **`schedule.test.ts`**:
-  - Prüft die finanzmathematischen Referenzwerte des Eigenheim-Demo-Projekts aus dem Projektauftrag (Hauptdarlehen nach 107 & 180 Raten, KfW nach 85, 96 & 96+62 Raten bei 3,50 %, Gesamtrestschuld Anfang 2033, Monatszins bei 4,00 %).
+  - Prüft das Eigenheim-Demo gegen den Finanzierungsreport vom 02.12.2026: bestätigte Banksalden (Hauptdarlehen 31.12.2024, KfW 30.06.2026), Restschulden 11/2026, 10/2027 und 12/2032 (KfW ab 11/2027 mit 3,50 %), Gesamtrestschuld heute und Anfang 2033, Monatszins bei 4,00 %.
   - Prüft Privatdarlehen (`summary_only`) ohne erfundene historische Zinsen.
   - Prüft Sonderfälle: Werte-Ableitung, 0 %-Zins, Schaltjahre (29.02.2024), tilgungsfreie Zeit, Bank-Restschuld-Override, unzureichende Rate & negative Tilgung, Zusammenführung ohne Schein-Tilgung.
 - **`engine-modules.test.ts`**:

@@ -15,7 +15,7 @@ und [Semantic Versioning](https://semver.org/lang/de/). Vor 1.0 kann sich der Fu
 
 ### Changed
 
-- **Demo:** Das Eigenheim-Demo rechnet mit dem Referenzdatensatz aus dem Projektauftrag (Hauptdarlehen seit 2018, KfW seit 2019, Anschluss ab 2033). Neu ist das Demo „Hauskauf ab 2027“ mit Zinsen vom Dezember 2026.
+- **Demo:** Das Eigenheim-Demo rechnet mit den Daten aus dem Finanzierungsreport vom 02.12.2026: Hauptdarlehen mit Tilgung seit Dezember 2017, KfW 124 seit 2019, bestätigte Banksalden als Ausgangspunkt, Anschluss ab 2033. Neu ist das Demo „Hauskauf ab 2027“ mit Zinsen vom Dezember 2026.
 
 ### Fixed
 
