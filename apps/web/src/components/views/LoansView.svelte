@@ -44,6 +44,8 @@ let editMonthlyPayment = $state(0);
 let editFirstPaymentDate = $state('');
 let editFixedRateEndDate = $state('');
 let editGraceMonths = $state(0);
+let editTermMonths = $state<string>('');
+let editBalloon = $state<string>('');
 let editBankDate = $state('');
 let editBankBalance = $state<string>('');
 let editStatus = $state<Loan['status']>('active');
@@ -68,6 +70,9 @@ $effect(() => {
   editFirstPaymentDate = selectedLoan.firstPaymentDate ?? '';
   editFixedRateEndDate = selectedLoan.fixedRateEndDate ?? '';
   editGraceMonths = selectedLoan.gracePeriodMonths;
+  editTermMonths = selectedLoan.termMonths !== undefined ? String(selectedLoan.termMonths) : '';
+  editBalloon =
+    selectedLoan.balloonPayment !== undefined ? String(selectedLoan.balloonPayment) : '';
   editBankDate = selectedLoan.bankSnapshot?.date ?? '';
   editBankBalance =
     selectedLoan.bankSnapshot !== undefined ? String(selectedLoan.bankSnapshot.balance) : '';
@@ -80,6 +85,8 @@ function saveSelectedLoan(e: Event) {
   if (!selectedLoan) return;
 
   const bankBalanceNum = editBankBalance.trim() !== '' ? Number(editBankBalance) : undefined;
+  const termNum = String(editTermMonths).trim() !== '' ? Math.round(Number(editTermMonths)) : 0;
+  const balloonNum = String(editBalloon).trim() !== '' ? Number(editBalloon) : 0;
   const updated: Loan = {
     ...selectedLoan,
     name: editName.trim() || selectedLoan.name,
@@ -92,6 +99,8 @@ function saveSelectedLoan(e: Event) {
     firstPaymentDate: editFirstPaymentDate || undefined,
     fixedRateEndDate: editFixedRateEndDate || undefined,
     gracePeriodMonths: Math.max(0, Math.round(Number(editGraceMonths) || 0)),
+    termMonths: termNum > 0 ? termNum : undefined,
+    balloonPayment: editType === 'balloon' && balloonNum > 0 ? balloonNum : undefined,
     bankSnapshot:
       bankBalanceNum !== undefined && !Number.isNaN(bankBalanceNum) && editBankDate
         ? {
@@ -357,6 +366,16 @@ const paidOffCount = $derived(project.loans.filter((l) => l.status === 'paid_off
             <label for="loan-grace" class="block text-xs font-semibold mb-1">Tilgungsfreie Monate</label>
             <input id="loan-grace" type="number" min="0" max="120" class="fs-input" bind:value={editGraceMonths} />
           </div>
+          {#if editType === 'balloon'}
+            <div>
+              <label for="loan-term" class="block text-xs font-semibold mb-1">Laufzeit bis Schlussrate (Monate)</label>
+              <input id="loan-term" type="number" min="1" max="120" class="fs-input" bind:value={editTermMonths} />
+            </div>
+            <div>
+              <label for="loan-balloon" class="block text-xs font-semibold mb-1">Schlussrate (€)</label>
+              <input id="loan-balloon" type="number" step="100" min="0" class="fs-input" bind:value={editBalloon} />
+            </div>
+          {/if}
           <div>
             <label for="loan-bank-bal" class="block text-xs font-semibold mb-1">Bank-Restschuld (€, optional)</label>
             <input id="loan-bank-bal" type="number" step="0.01" min="0" placeholder="Noch nicht erfasst" class="fs-input" bind:value={editBankBalance} />

@@ -18,6 +18,7 @@ import {
   saveUiState,
 } from '../lib/storage/db.ts';
 import { type LocalFileHandleLike, writeToLinkedFile } from '../lib/storage/file-sync.ts';
+import AcquisitionView from './views/AcquisitionView.svelte';
 import DataSettingsView from './views/DataSettingsView.svelte';
 import GoalLiquidityView from './views/GoalLiquidityView.svelte';
 import LoansView from './views/LoansView.svelte';
@@ -25,13 +26,22 @@ import OverviewView from './views/OverviewView.svelte';
 import RefinancingView from './views/RefinancingView.svelte';
 import ScenariosRiskView from './views/ScenariosRiskView.svelte';
 
-type NavTab = 'overview' | 'loans' | 'refinancing' | 'scenarios' | 'goals' | 'data' | 'settings';
+type NavTab =
+  | 'overview'
+  | 'loans'
+  | 'refinancing'
+  | 'scenarios'
+  | 'acquisition'
+  | 'goals'
+  | 'data'
+  | 'settings';
 
 const VALID_TABS = new Set<NavTab>([
   'overview',
   'loans',
   'refinancing',
   'scenarios',
+  'acquisition',
   'goals',
   'data',
   'settings',
@@ -42,6 +52,7 @@ const NAV_ITEMS: Array<{ id: NavTab; label: string; group: 'project' | 'data' }>
   { id: 'loans', label: 'Darlehen', group: 'project' },
   { id: 'refinancing', label: 'Anschlussfinanzierung', group: 'project' },
   { id: 'scenarios', label: 'Szenarien', group: 'project' },
+  { id: 'acquisition', label: 'Kauf oder Leasing', group: 'project' },
   { id: 'goals', label: 'Zielplanung', group: 'project' },
   { id: 'data', label: 'Import / Export', group: 'data' },
   { id: 'settings', label: 'Einstellungen', group: 'data' },
@@ -450,6 +461,12 @@ function navigateTo(tab: string) {
           {settings}
           onUpdateProject={handleUpdateProject}
         />
+      {:else if activeTab === 'acquisition'}
+        <AcquisitionView
+          project={activeProject}
+          {settings}
+          onUpdateProject={handleUpdateProject}
+        />
       {:else if activeTab === 'goals'}
         <GoalLiquidityView
           project={activeProject}
@@ -465,6 +482,7 @@ function navigateTo(tab: string) {
           {activeProject}
           {schedule}
           {settings}
+          {stichtag}
           {linkedFileHandle}
           {lastFileSyncAt}
           onLinkedFileChange={(handle, ts) => {
@@ -483,6 +501,7 @@ function navigateTo(tab: string) {
           {activeProject}
           {schedule}
           {settings}
+          {stichtag}
           {linkedFileHandle}
           {lastFileSyncAt}
           onLinkedFileChange={(handle, ts) => {

@@ -222,6 +222,14 @@ export function calculateLoanSchedule(
     } else if (loan.type === 'bullet') {
       const isFinalTerm = loan.termMonths ? (i + 1) * monthsStep >= loan.termMonths : false;
       regularRepayment = isFinalTerm ? openingBalance : ZERO;
+    } else if (
+      loan.balloonPayment !== undefined &&
+      loan.balloonPayment > 0 &&
+      loan.termMonths &&
+      (i + 1) * monthsStep >= loan.termMonths
+    ) {
+      // Final period of a balloon financing: regular rate plus the outstanding Schlussrate
+      regularRepayment = openingBalance;
     } else if (loan.type === 'constant_repayment' && constantRepaymentBase) {
       regularRepayment = Decimal.min(
         openingBalance,

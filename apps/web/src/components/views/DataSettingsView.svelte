@@ -7,6 +7,8 @@ import {
   parseImportBundle,
   serializeExportBundle,
 } from '../../lib/credit/export.ts';
+import { evaluateScenarios } from '../../lib/credit/scenario.ts';
+import { getStichtagSnapshot } from '../../lib/credit/schedule.ts';
 import type {
   EngineSettings,
   FinancingProject,
@@ -31,6 +33,7 @@ let {
   activeProject,
   schedule,
   settings,
+  stichtag,
   linkedFileHandle,
   lastFileSyncAt,
   onLinkedFileChange,
@@ -44,6 +47,7 @@ let {
   activeProject: FinancingProject;
   schedule: ProjectScheduleResult;
   settings: EngineSettings;
+  stichtag: string;
   linkedFileHandle: LocalFileHandleLike | null;
   lastFileSyncAt: string | null;
   onLinkedFileChange: (handle: LocalFileHandleLike | null, syncTimestamp?: string | null) => void;
@@ -60,6 +64,7 @@ let errorMessage = $state('');
 let persistenceInfo = $state<StoragePersistenceInfo>({ supported: false, persisted: false });
 let persistenceRequested = $state(false);
 let fsSupported = $state(false);
+let pdfBusy = $state(false);
 
 onMount(async () => {
   fsSupported = isFileSystemAccessSupported();
@@ -209,6 +214,39 @@ function handlePrintReport() {
   window.print();
 }
 
+async function handleDownloadPdf() {
+  errorMessage = '';
+  statusMessage = '';
+  pdfBusy = true;
+  try {
+    const { renderReport } = await import('../../lib/credit/report.ts');
+    const project = $state.snapshot(activeProject) as FinancingProject;
+    const bytes = await renderReport({
+      project,
+      schedule,
+      snapshot: getStichtagSnapshot(project, schedule, stichtag),
+      stichtag,
+      scenarios: evaluateScenarios(project, stichtag, settings),
+      created: new Date().toLocaleString('de-DE', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      }),
+    });
+    const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: 'application/pdf' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `finanzierungsbericht-${activeProject.id}-${stichtag}.pdf`;
+    a.click();
+    URL.revokeObjectURL(url);
+    statusMessage = 'Bericht als PDF erstellt (lokal im Browser).';
+  } catch {
+    errorMessage =
+      'Das PDF konnte nicht erstellt werden. Bitte erneut versuchen oder die Druckfunktion nutzen.';
+  } finally {
+    pdfBusy = false;
+  }
+}
+
 function updateTheme(theme: EngineSettings['theme']) {
   onUpdateSettings({ ...settings, theme });
 }
@@ -293,8 +331,17 @@ async function handleRequestPersistentStorage() {
           <button type="button" class="fs-btn-secondary w-full" onclick={handleExportAllCsv}>
             Tilgungspläne als CSV exportieren
           </button>
+          <button
+            type="button"
+            class="fs-btn-secondary w-full"
+            disabled={pdfBusy}
+            aria-busy={pdfBusy}
+            onclick={handleDownloadPdf}
+          >
+            {pdfBusy ? 'PDF wird erstellt …' : 'Bericht als PDF herunterladen'}
+          </button>
           <button type="button" class="fs-btn-secondary w-full" onclick={handlePrintReport}>
-            Übersicht drucken / als PDF speichern
+            Übersicht drucken
           </button>
         </div>
 

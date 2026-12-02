@@ -17,6 +17,7 @@ export interface ResolvedLoanParameters {
  * - initialRepaymentRate = (monthlyPayment * 12 / principal) - nominalRate
  * - monthlyPayment = principal * (nominalRate + initialRepaymentRate) / 12
  * - monthlyPayment (from termMonths) = annuityPaymentForTerm(principal, nominalRate, termMonths)
+ *   (with a balloon payment B: (P·q^n − B)·r / (q^n − 1), q = 1 + r)
  */
 export function resolveLoanParameters(loan: Loan): ResolvedLoanParameters {
   const derivedFields: Record<string, DataQuality> = { ...loan.provenance };
@@ -79,7 +80,13 @@ export function resolveLoanParameters(loan: Loan): ResolvedLoanParameters {
         monthlyPayment = toNumber(roundCent(repayment.plus(firstInterest)));
       } else {
         monthlyPayment = toNumber(
-          annuityPaymentForTerm(principal, d(nominalRate), loan.termMonths)
+          annuityPaymentForTerm(
+            principal,
+            d(nominalRate),
+            loan.termMonths,
+            'half_up',
+            d(loan.balloonPayment ?? 0)
+          )
         );
       }
       derivedFields.monthlyPayment = 'derived';

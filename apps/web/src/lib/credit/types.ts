@@ -14,6 +14,7 @@ export const LoanTypeSchema = z.enum([
   'private',
   'installment',
   'variable',
+  'balloon',
   'custom',
 ]);
 export type LoanType = z.infer<typeof LoanTypeSchema>;
@@ -26,6 +27,7 @@ export const LOAN_TYPE_LABELS: Record<LoanType, string> = {
   private: 'Privatdarlehen',
   installment: 'Ratenkredit',
   variable: 'Variables Darlehen',
+  balloon: 'Ballonfinanzierung (Schlussrate)',
   custom: 'Individuelles Darlehen',
 };
 
@@ -147,6 +149,7 @@ export const LoanSchema = z.object({
   initialRepaymentRate: z.number().min(0).max(1).optional(),
   monthlyPayment: z.number().nonnegative().optional(),
   termMonths: z.number().int().positive().optional(),
+  balloonPayment: z.number().nonnegative().optional(),
   fixedRateEndDate: IsoDateSchema.optional(),
   paymentInterval: PaymentIntervalSchema.default('monthly'),
   gracePeriodMonths: z.number().int().nonnegative().default(0),
@@ -209,6 +212,122 @@ export const ScenarioSchema = z.object({
 });
 export type Scenario = z.infer<typeof ScenarioSchema>;
 
+// ---------------------------------------------------------------------------
+// Vergleichsrechner Kauf / Finanzierung / Leasing (kein Vertrag im Projekt)
+// ---------------------------------------------------------------------------
+
+export const AcquisitionVariantKindSchema = z.enum(['cash', 'financed', 'lease']);
+export type AcquisitionVariantKind = z.infer<typeof AcquisitionVariantKindSchema>;
+
+export const ACQUISITION_VARIANT_LABELS: Record<AcquisitionVariantKind, string> = {
+  cash: 'Barkauf',
+  financed: 'Finanzierung',
+  lease: 'Leasing',
+};
+
+export const AcquisitionCostItemSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  /** Betrag so, wie er bezahlt wird (brutto) */
+  amount: z.number().nonnegative(),
+  interval: z.enum(['once', 'monthly', 'annual']).default('monthly'),
+  /** Nur für `once`: Monat ab Beginn (0 = bei Übernahme) */
+  month: z.number().int().nonnegative().default(0),
+  /** Mit der Inflationsrate des Projekts jährlich fortschreiben */
+  indexed: z.boolean().default(true),
+  /** Enthält Umsatzsteuer (bei Vorsteuerabzug relevant); Versicherung, Kfz-Steuer: nein */
+  vatApplicable: z.boolean().default(true),
+  appliesTo: z.array(AcquisitionVariantKindSchema).default(['cash', 'financed', 'lease']),
+});
+export type AcquisitionCostItem = z.infer<typeof AcquisitionCostItemSchema>;
+
+export const AssetValuePointSchema = z.object({
+  month: z.number().int().positive(),
+  /** Marktwert in Prozent vom Listenpreis (0,55 = 55 %) */
+  valuePct: z.number().min(0).max(2),
+});
+export type AssetValuePoint = z.infer<typeof AssetValuePointSchema>;
+
+export const AssetValueModelSchema = z.object({
+  mode: z.enum(['simple', 'points']).default('simple'),
+  /** Wertverlust im ersten Jahr, bezogen auf den Listenpreis */
+  firstYearLossPct: z.number().min(0).max(1).default(0.24),
+  /** Wertverlust je Folgejahr, bezogen auf den Vorjahreswert */
+  annualLossPct: z.number().min(0).max(1).default(0.12),
+  points: z.array(AssetValuePointSchema).default([]),
+});
+export type AssetValueModel = z.infer<typeof AssetValueModelSchema>;
+
+export const AcquisitionTaxSchema = z.object({
+  mode: z.enum(['private', 'business']).default('private'),
+  vatDeductible: z.boolean().default(true),
+  vatRate: z.number().min(0).max(0.5).default(0.19),
+  /** Grenzsteuersatz auf den Gewinn (ESt + Soli + ggf. KiSt bzw. KSt + GewSt) */
+  incomeTaxRate: z.number().min(0).max(0.7).default(0.42),
+  /** AfA-Nutzungsdauer in Monaten (Pkw laut AfA-Tabelle: 72) */
+  depreciationMonths: z.number().int().positive().max(240).default(72),
+  /** Leasingsonderzahlung über die Laufzeit verteilen (Rechnungsabgrenzung) statt sofort absetzen */
+  spreadLeaseDownPayment: z.boolean().default(true),
+});
+export type AcquisitionTax = z.infer<typeof AcquisitionTaxSchema>;
+
+export const AcquisitionFinancedSchema = z.object({
+  enabled: z.boolean().default(true),
+  downPayment: z.number().nonnegative().default(0),
+  nominalRate: z.number().min(0).max(1).default(0.0499),
+  termMonths: z.number().int().positive().max(120).default(48),
+  /** 0 = klassische Ratenfinanzierung, > 0 = Ballon-/Schlussratenfinanzierung */
+  balloonPayment: z.number().nonnegative().default(0),
+  oneTimeFee: z.number().nonnegative().default(0),
+  /** Händler nimmt das Fahrzeug zum Wert der Schlussrate zurück (3-Wege-Finanzierung) */
+  guaranteedBuyback: z.boolean().default(false),
+});
+export type AcquisitionFinanced = z.infer<typeof AcquisitionFinancedSchema>;
+
+export const AcquisitionLeaseSchema = z.object({
+  enabled: z.boolean().default(true),
+  kind: z.enum(['mileage', 'residual_value']).default('mileage'),
+  monthlyRate: z.number().nonnegative().default(0),
+  /** Leasingsonderzahlung */
+  downPayment: z.number().nonnegative().default(0),
+  /** Überführung, Zulassung, Bearbeitung */
+  oneTimeFees: z.number().nonnegative().default(0),
+  contractedAnnualKm: z.number().nonnegative().default(15000),
+  excessKmRate: z.number().nonnegative().default(0.08),
+  shortfallKmRate: z.number().nonnegative().default(0.04),
+  /** Freigrenze für Mehr- und Minderkilometer */
+  toleranceKm: z.number().nonnegative().default(2500),
+  /** Restwertleasing: kalkulierter Restwert */
+  residualValue: z.number().nonnegative().default(0),
+  /** Restwertleasing: Anteil am Mehrerlös, der an den Leasingnehmer geht */
+  surplusSharePct: z.number().min(0).max(1).default(0.75),
+  expectedReturnDamages: z.number().nonnegative().default(0),
+  endOption: z.enum(['return', 'buy']).default('return'),
+  purchaseOptionPrice: z.number().nonnegative().default(0),
+});
+export type AcquisitionLease = z.infer<typeof AcquisitionLeaseSchema>;
+
+export const AcquisitionComparisonSchema = z.object({
+  assetName: z.string().default('Fahrzeug'),
+  startDate: IsoDateSchema,
+  /** Betrachtungszeitraum = Leasinglaufzeit */
+  horizonMonths: z.number().int().min(6).max(120).default(48),
+  /** Brutto-Listenpreis (Basis für Restwerte und Leasingkalkulation) */
+  listPrice: z.number().nonnegative(),
+  /** Tatsächlicher Kaufpreis nach Rabatt (brutto) */
+  purchasePrice: z.number().nonnegative(),
+  annualKm: z.number().nonnegative().default(15000),
+  valueModel: AssetValueModelSchema.prefault({}),
+  /** Kalkulationszins für gebundenes bzw. frei werdendes Kapital (nach Steuern). Leer = Guthabenzins nach Abgeltungssteuer aus dem Liquiditätsprofil */
+  opportunityRate: z.number().min(0).max(0.3).optional(),
+  tax: AcquisitionTaxSchema.prefault({}),
+  cash: z.object({ enabled: z.boolean().default(true) }).prefault({}),
+  financed: AcquisitionFinancedSchema.prefault({}),
+  lease: AcquisitionLeaseSchema.prefault({}),
+  costs: z.array(AcquisitionCostItemSchema).default([]),
+});
+export type AcquisitionComparison = z.infer<typeof AcquisitionComparisonSchema>;
+
 export const FinancingProjectSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
@@ -225,6 +344,7 @@ export const FinancingProjectSchema = z.object({
   loans: z.array(LoanSchema).default([]),
   liquidity: LiquidityProfileSchema.default(() => LiquidityProfileSchema.parse({})),
   scenarios: z.array(ScenarioSchema).default([]),
+  acquisition: AcquisitionComparisonSchema.optional(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });

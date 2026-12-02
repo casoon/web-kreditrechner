@@ -102,14 +102,16 @@ export function annuityPaymentForTerm(
   principal: Decimal,
   annualNominalRate: Decimal,
   termMonths: number,
-  roundingMode: RoundingMode = 'half_up'
+  roundingMode: RoundingMode = 'half_up',
+  balloon: Decimal = ZERO
 ): Decimal {
   if (principal.lte(0) || termMonths <= 0) return ZERO;
   if (annualNominalRate.lte(0)) {
-    return roundCent(principal.div(termMonths), roundingMode);
+    return roundCent(principal.minus(balloon).div(termMonths), roundingMode);
   }
   const r = annualNominalRate.div(TWELVE);
   const factor = ONE.plus(r).pow(termMonths);
-  const payment = principal.mul(r).mul(factor).div(factor.minus(ONE));
+  // Annuity that leaves `balloon` outstanding after the last regular payment
+  const payment = principal.mul(factor).minus(balloon).mul(r).div(factor.minus(ONE));
   return roundCent(payment, roundingMode);
 }

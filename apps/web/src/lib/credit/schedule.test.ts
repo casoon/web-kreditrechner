@@ -16,48 +16,47 @@ describe('Financial engine reference tests', () => {
   const kfw = projectResult.loanResults['loan-kfw'];
   const privat = projectResult.loanResults['loan-privat'];
 
-  it('matches Hauptdarlehen balance after 90 and 180 payments within cent-rounding tolerance', () => {
+  it('matches Hauptdarlehen balance after 107 and 180 payments within cent-rounding tolerance', () => {
     expect(haupt).toBeDefined();
-    const p107 = haupt?.periods[89];
+    const p107 = haupt?.periods[106];
     const p180 = haupt?.periods[179];
 
     expect(p107?.date).toBe('2026-11-30');
-    expect(p107?.closingBalance).toBeCloseTo(144099.05, 0);
-    expect(Math.abs((p107?.closingBalance ?? 0) - 144099.05)).toBeLessThanOrEqual(0.5);
+    expect(Math.abs((p107?.closingBalance ?? 0) - 173026.95)).toBeLessThanOrEqual(0.5);
 
-    expect(p180?.date).toBe('2034-05-31');
-    expect(Math.abs((p180?.closingBalance ?? 0) - 103472.22)).toBeLessThanOrEqual(0.5);
+    expect(p180?.date).toBe('2032-12-31');
+    expect(Math.abs((p180?.closingBalance ?? 0) - 139735.18)).toBeLessThanOrEqual(0.5);
   });
 
-  it('matches KfW balance after 66, 96, and 96+60 payments (at 3.50%)', () => {
+  it('matches KfW balance after 85, 96, and 96+62 payments (at 3.50%)', () => {
     expect(kfw).toBeDefined();
-    const p85 = kfw?.periods[65];
+    const p85 = kfw?.periods[84];
     const p96 = kfw?.periods[95];
-    const p156 = kfw?.periods[155];
+    const p158 = kfw?.periods[157];
 
     expect(p85?.date).toBe('2026-11-30');
-    expect(Math.abs((p85?.closingBalance ?? 0) - 30453.2)).toBeLessThanOrEqual(0.5);
+    expect(Math.abs((p85?.closingBalance ?? 0) - 36393.76)).toBeLessThanOrEqual(0.5);
 
-    expect(p96?.date).toBe('2029-05-31');
-    expect(Math.abs((p96?.closingBalance ?? 0) - 25901.11)).toBeLessThanOrEqual(0.5);
+    expect(p96?.date).toBe('2027-10-31');
+    expect(Math.abs((p96?.closingBalance ?? 0) - 34525.0)).toBeLessThanOrEqual(0.5);
 
-    expect(p156?.date).toBe('2034-05-31');
-    expect(p156?.nominalRate).toBeCloseTo(0.035, 6);
-    expect(Math.abs((p156?.closingBalance ?? 0) - 19062.8)).toBeLessThanOrEqual(0.5);
+    expect(p158?.date).toBe('2032-12-31');
+    expect(p158?.nominalRate).toBeCloseTo(0.035, 6);
+    expect(Math.abs((p158?.closingBalance ?? 0) - 26815.58)).toBeLessThanOrEqual(0.5);
   });
 
-  it('matches combined remaining balance mid 2034 and monthly interest at 4.00%', () => {
-    const snap2033 = getStichtagSnapshot(demo, projectResult, '2034-05-31');
-    expect(Math.abs(snap2033.remainingBalance - 122535.02)).toBeLessThanOrEqual(1.0);
+  it('matches combined remaining balance at the start of 2033 and monthly interest at 4.00%', () => {
+    const snap2032 = getStichtagSnapshot(demo, projectResult, '2032-12-31');
+    expect(Math.abs(snap2032.remainingBalance - 166550.76)).toBeLessThanOrEqual(1.0);
 
-    const monthlyInterestAt4Pct = (snap2033.remainingBalance * 0.04) / 12;
-    expect(Math.abs(monthlyInterestAt4Pct - 408.45)).toBeLessThanOrEqual(0.05);
+    const monthlyInterestAt4Pct = (snap2032.remainingBalance * 0.04) / 12;
+    expect(Math.abs(monthlyInterestAt4Pct - 555.17)).toBeLessThanOrEqual(0.05);
   });
 
   it('does not fabricate historical interest for paid-off summary-only private loan', () => {
     expect(privat?.periods).toHaveLength(0);
     expect(privat?.totalInterest).toBe(0);
-    expect(privat?.totalRepayment).toBe(12000);
+    expect(privat?.totalRepayment).toBe(15000);
     expect(privat?.isFullyPaidOff).toBe(true);
   });
 });
@@ -193,10 +192,10 @@ describe('Financial engine edge cases & invariants', () => {
 });
 
 describe('Demo projects', () => {
-  it('provides four valid fictitious projects that all calculate', () => {
+  it('provides five valid demo projects that all calculate', () => {
     const demos = createDemoProjects();
-    expect(demos).toHaveLength(4);
-    expect(new Set(demos.map((d) => d.id)).size).toBe(4);
+    expect(demos).toHaveLength(5);
+    expect(new Set(demos.map((d) => d.id)).size).toBe(5);
     for (const demo of demos) {
       const result = calculateProjectSchedule(demo);
       for (const loan of demo.loans.filter((l) => l.status === 'active')) {

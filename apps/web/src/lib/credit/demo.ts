@@ -1,8 +1,9 @@
 import { type FinancingProject, FinancingProjectSchema } from './types.ts';
 
 /**
- * Optional fictitious demo projects (invented figures, no real financing data).
- * Kept strictly separate from the calculation engine.
+ * Optional demo projects, kept strictly separate from the calculation engine.
+ * The Eigenheim project uses the reference data set from the original project brief;
+ * all other projects use invented figures.
  */
 const NOW = '2026-12-02T09:00:00.000Z';
 
@@ -20,38 +21,34 @@ function baseline(): FinancingProject['scenarios'] {
   ];
 }
 
+/**
+ * Eigenheim mit Hauptdarlehen, KfW-Wohneigentum und getilgtem Privatdarlehen.
+ * Eckdaten und Referenzwerte stammen aus dem ursprünglichen Projektauftrag
+ * (Abschnitt „Beispieldatensatz und Referenzberechnungen“).
+ */
 export function createDemoProject(): FinancingProject {
-  const now = '2026-12-02T09:00:00.000Z';
-
   return FinancingProjectSchema.parse({
     id: 'demo-eigenheim',
-    name: 'Eigenheim (Demo)',
+    name: 'Eigenheim mit KfW (Demo)',
     category: 'real_estate',
     description:
-      'Referenzprojekt mit Hauptdarlehen, KfW-Wohneigentum und bereits getilgtem Privatdarlehen.',
-    purchasePrice: 295000,
-    currentPropertyValue: 340000,
-    lendingValue: 240000,
-    equityUsed: 55000,
+      'Hauptdarlehen seit 2018, KfW-Wohneigentum seit 2019, Privatdarlehen bereits getilgt. Anschlussfinanzierung ab Januar 2033.',
     monthlyBudget: 1100,
     targetDebtFreeDate: '2049-12-31',
     loans: [
       {
         id: 'loan-hauptdarlehen',
         name: 'Hauptdarlehen',
-        lender: 'Musterbank',
+        lender: 'Hausbank',
         type: 'annuity',
         status: 'active',
         historicalScheduleMode: 'full',
-        principal: 180000,
-        contractDate: '2019-03-12',
-        disbursementDate: '2019-05-15',
-        repaymentStartDate: '2019-06-30',
-        firstPaymentDate: '2019-06-30',
-        nominalRate: 0.0165,
-        initialRepaymentRate: 0.025,
-        monthlyPayment: 622.5,
-        fixedRateEndDate: '2034-05-31',
+        principal: 215000,
+        firstPaymentDate: '2018-01-31',
+        nominalRate: 0.0202,
+        initialRepaymentRate: 0.02,
+        monthlyPayment: 720.25,
+        fixedRateEndDate: '2032-12-31',
         paymentInterval: 'monthly',
         specialRepaymentRight: {
           enabled: true,
@@ -59,20 +56,21 @@ export function createDemoProject(): FinancingProject {
         },
         events: [
           {
-            id: 'ev-haupt-2034',
+            id: 'ev-haupt-2033',
             type: 'prolongation',
-            date: '2034-06-01',
+            date: '2033-01-01',
             status: 'simulated',
-            label: 'Anschlussfinanzierung 2034 (4,00 %)',
+            label: 'Anschlussfinanzierung 2033 (4,00 %)',
             newNominalRate: 0.04,
-            newMonthlyPayment: 622.5,
+            newMonthlyPayment: 720.25,
           },
         ],
         provenance: {
           principal: 'confirmed',
-          nominalRate: 'derived',
-          firstPaymentDate: 'derived',
-          fixedRateEndDate: 'derived',
+          nominalRate: 'confirmed',
+          monthlyPayment: 'confirmed',
+          firstPaymentDate: 'confirmed',
+          fixedRateEndDate: 'confirmed',
         },
       },
       {
@@ -82,38 +80,38 @@ export function createDemoProject(): FinancingProject {
         type: 'kfw',
         status: 'active',
         historicalScheduleMode: 'full',
-        principal: 40000,
-        contractDate: '2019-03-12',
-        repaymentStartDate: '2021-06-30',
-        firstPaymentDate: '2021-06-30',
-        nominalRate: 0.012,
-        monthlyPayment: 180.0,
-        fixedRateEndDate: '2029-05-31',
+        principal: 50000,
+        repaymentStartDate: '2019-11-30',
+        firstPaymentDate: '2019-11-30',
+        nominalRate: 0.015,
+        monthlyPayment: 214.32,
+        fixedRateEndDate: '2027-10-31',
         paymentInterval: 'monthly',
         events: [
           {
-            id: 'ev-kfw-2029',
+            id: 'ev-kfw-2027',
             type: 'prolongation',
-            date: '2029-06-01',
+            date: '2027-11-01',
             status: 'simulated',
             label: 'KfW-Prolongation (3,50 %)',
             newNominalRate: 0.035,
-            newMonthlyPayment: 180.0,
-            newFixedRateEndDate: '2034-05-31',
+            newMonthlyPayment: 214.32,
+            newFixedRateEndDate: '2032-12-31',
           },
           {
-            id: 'ev-kfw-2034',
+            id: 'ev-kfw-2033',
             type: 'prolongation',
-            date: '2034-06-01',
+            date: '2033-01-01',
             status: 'simulated',
-            label: 'Gemeinsame Anschlussfinanzierung 2034 (4,00 %)',
+            label: 'Gemeinsame Anschlussfinanzierung 2033 (4,00 %)',
             newNominalRate: 0.04,
-            newMonthlyPayment: 180.0,
+            newMonthlyPayment: 214.32,
           },
         ],
         provenance: {
           principal: 'confirmed',
-          nominalRate: 'derived',
+          nominalRate: 'confirmed',
+          monthlyPayment: 'confirmed',
           firstPaymentDate: 'confirmed',
           fixedRateEndDate: 'confirmed',
         },
@@ -125,7 +123,7 @@ export function createDemoProject(): FinancingProject {
         type: 'private',
         status: 'paid_off',
         historicalScheduleMode: 'summary_only',
-        principal: 12000,
+        principal: 15000,
         nominalRate: 0,
         monthlyPayment: 0,
         provenance: {
@@ -151,18 +149,18 @@ export function createDemoProject(): FinancingProject {
     scenarios: [
       {
         id: 'sc-baseline',
-        name: 'Referenz (4,00 % ab 2034)',
+        name: 'Referenz (4,00 % ab 2033)',
         description:
-          'KfW ab Juni 2029 mit 3,50 %, gemeinsame Anschlussfinanzierung ab 2034 mit 4,00 %.',
+          'KfW ab November 2027 mit 3,50 %, gemeinsame Anschlussfinanzierung ab 2033 mit 4,00 %.',
         color: '#087e70',
         isBaseline: true,
         loanOverrides: [],
-        createdAt: now,
+        createdAt: NOW,
       },
       {
         id: 'sc-optimistic',
-        name: 'Optimistisch (2,50 % ab 2034)',
-        description: 'Günstigere Zinsentwicklung ab 2034 bei gleicher Monatsrate.',
+        name: 'Optimistisch (2,50 % ab 2033)',
+        description: 'Günstigere Zinsentwicklung ab 2033 bei gleicher Monatsrate.',
         color: '#496e91',
         isBaseline: false,
         loanOverrides: [
@@ -171,13 +169,13 @@ export function createDemoProject(): FinancingProject {
             replaceSimulatedEvents: true,
             extraEvents: [
               {
-                id: 'ev-opt-haupt-2034',
+                id: 'ev-sc-optimistic-haupt-2033',
                 type: 'prolongation',
-                date: '2034-06-01',
+                date: '2033-01-01',
                 status: 'simulated',
-                label: 'Anschluss 2034 (2,50 %)',
+                label: 'Anschluss 2033 (2,50 %)',
                 newNominalRate: 0.025,
-                newMonthlyPayment: 622.5,
+                newMonthlyPayment: 720.25,
               },
             ],
           },
@@ -186,32 +184,33 @@ export function createDemoProject(): FinancingProject {
             replaceSimulatedEvents: true,
             extraEvents: [
               {
-                id: 'ev-opt-kfw-2029',
+                id: 'ev-sc-optimistic-kfw-2027',
                 type: 'prolongation',
-                date: '2029-06-01',
+                date: '2027-11-01',
                 status: 'simulated',
                 label: 'KfW-Prolongation (3,50 %)',
                 newNominalRate: 0.035,
-                newMonthlyPayment: 180.0,
+                newMonthlyPayment: 214.32,
+                newFixedRateEndDate: '2032-12-31',
               },
               {
-                id: 'ev-opt-kfw-2034',
+                id: 'ev-sc-optimistic-kfw-2033',
                 type: 'prolongation',
-                date: '2034-06-01',
+                date: '2033-01-01',
                 status: 'simulated',
-                label: 'Anschluss 2034 (2,50 %)',
+                label: 'Anschluss 2033 (2,50 %)',
                 newNominalRate: 0.025,
-                newMonthlyPayment: 180.0,
+                newMonthlyPayment: 214.32,
               },
             ],
           },
         ],
-        createdAt: now,
+        createdAt: NOW,
       },
       {
         id: 'sc-pessimistic',
-        name: 'Pessimistisch (5,00 % ab 2034)',
-        description: 'Deutlich höherer Anschlusszins ab 2034 bei gleichbleibender Rate.',
+        name: 'Pessimistisch (5,00 % ab 2033)',
+        description: 'Deutlich höherer Anschlusszins ab 2033 bei gleichbleibender Rate.',
         color: '#b66b29',
         isBaseline: false,
         loanOverrides: [
@@ -220,13 +219,13 @@ export function createDemoProject(): FinancingProject {
             replaceSimulatedEvents: true,
             extraEvents: [
               {
-                id: 'ev-pess-haupt-2034',
+                id: 'ev-sc-pessimistic-haupt-2033',
                 type: 'prolongation',
-                date: '2034-06-01',
+                date: '2033-01-01',
                 status: 'simulated',
-                label: 'Anschluss 2034 (5,00 %)',
+                label: 'Anschluss 2033 (5,00 %)',
                 newNominalRate: 0.05,
-                newMonthlyPayment: 622.5,
+                newMonthlyPayment: 720.25,
               },
             ],
           },
@@ -235,31 +234,129 @@ export function createDemoProject(): FinancingProject {
             replaceSimulatedEvents: true,
             extraEvents: [
               {
-                id: 'ev-pess-kfw-2029',
+                id: 'ev-sc-pessimistic-kfw-2027',
                 type: 'prolongation',
-                date: '2029-06-01',
+                date: '2027-11-01',
                 status: 'simulated',
                 label: 'KfW-Prolongation (3,50 %)',
                 newNominalRate: 0.035,
-                newMonthlyPayment: 180.0,
+                newMonthlyPayment: 214.32,
+                newFixedRateEndDate: '2032-12-31',
               },
               {
-                id: 'ev-pess-kfw-2034',
+                id: 'ev-sc-pessimistic-kfw-2033',
                 type: 'prolongation',
-                date: '2034-06-01',
+                date: '2033-01-01',
                 status: 'simulated',
-                label: 'Anschluss 2034 (5,00 %)',
+                label: 'Anschluss 2033 (5,00 %)',
                 newNominalRate: 0.05,
-                newMonthlyPayment: 180.0,
+                newMonthlyPayment: 214.32,
               },
             ],
           },
         ],
-        createdAt: now,
+        createdAt: NOW,
       },
     ],
-    createdAt: now,
-    updatedAt: now,
+    createdAt: NOW,
+    updatedAt: NOW,
+  });
+}
+
+/**
+ * Neufinanzierung ab 01.01.2027 mit Konditionen vom Dezember 2026
+ * (10 Jahre Zinsbindung um 4,0 %, KfW 124 um 4,5 %).
+ */
+function createHousePurchase2027Project(): FinancingProject {
+  return FinancingProjectSchema.parse({
+    id: 'demo-hauskauf-2027',
+    name: 'Hauskauf ab 2027 (Demo)',
+    category: 'real_estate',
+    description:
+      'Einfamilienhaus für 450.000 €, Start 01.01.2027 mit aktuellen Zinsen: Bankdarlehen 4,05 % und KfW 124 mit 4,47 % und einem tilgungsfreien Jahr.',
+    purchasePrice: 450000,
+    currentPropertyValue: 450000,
+    equityUsed: 95000,
+    monthlyBudget: 2200,
+    targetDebtFreeDate: '2056-12-31',
+    loans: [
+      {
+        id: 'loan-hauskauf-bank',
+        name: 'Bankdarlehen',
+        lender: 'Musterbank',
+        type: 'annuity',
+        status: 'planned',
+        historicalScheduleMode: 'full',
+        principal: 300000,
+        contractDate: '2026-11-20',
+        disbursementDate: '2027-01-01',
+        firstPaymentDate: '2027-01-31',
+        nominalRate: 0.0405,
+        initialRepaymentRate: 0.02,
+        monthlyPayment: 1512.5,
+        fixedRateEndDate: '2036-12-31',
+        paymentInterval: 'monthly',
+        specialRepaymentRight: { enabled: true, maxAnnualPercent: 0.05 },
+        events: [
+          {
+            id: 'ev-hauskauf-bank-2037',
+            type: 'prolongation',
+            date: '2037-01-01',
+            status: 'simulated',
+            label: 'Anschlussfinanzierung 2037 (4,50 %)',
+            newNominalRate: 0.045,
+            newMonthlyPayment: 1512.5,
+          },
+        ],
+      },
+      {
+        id: 'loan-hauskauf-kfw',
+        name: 'KfW-Wohneigentum (124)',
+        lender: 'KfW',
+        type: 'kfw',
+        status: 'planned',
+        historicalScheduleMode: 'full',
+        principal: 100000,
+        contractDate: '2026-11-20',
+        disbursementDate: '2027-01-01',
+        firstPaymentDate: '2027-01-31',
+        repaymentStartDate: '2028-01-31',
+        nominalRate: 0.0447,
+        termMonths: 300,
+        gracePeriodMonths: 12,
+        payInterestDuringGrace: true,
+        monthlyPayment: 566.74,
+        fixedRateEndDate: '2036-12-31',
+        paymentInterval: 'monthly',
+        events: [
+          {
+            id: 'ev-hauskauf-kfw-2037',
+            type: 'prolongation',
+            date: '2037-01-01',
+            status: 'simulated',
+            label: 'KfW-Anschluss 2037 (4,50 %)',
+            newNominalRate: 0.045,
+            newMonthlyPayment: 566.74,
+          },
+        ],
+      },
+    ],
+    liquidity: {
+      availableLiquidity: 25000,
+      monthlySavings: 400,
+      oneTimeIncomes: [],
+      savingsInterestRate: 0.02,
+      investmentReturnRate: 0.055,
+      capitalGainsTaxRate: 0.26375,
+      taxAllowanceAnnual: 1000,
+      minimumReserve: 15000,
+      inflationRate: 0.02,
+      loanInterestTaxDeductible: false,
+      marginalIncomeTaxRate: 0.35,
+    },
+    scenarios: baseline(),
+    createdAt: NOW,
+    updatedAt: NOW,
   });
 }
 
@@ -430,10 +527,11 @@ function createModernizationProject(): FinancingProject {
   });
 }
 
-/** Four fictitious example financings: house, rental apartment, car, modernization. */
+/** Five example financings: house (reference data), house purchase 2027, rental apartment, car, modernization. */
 export function createDemoProjects(): FinancingProject[] {
   return [
     createDemoProject(),
+    createHousePurchase2027Project(),
     createApartmentProject(),
     createCarProject(),
     createModernizationProject(),

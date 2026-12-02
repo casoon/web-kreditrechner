@@ -36,22 +36,22 @@ let forwardSpreadPct = $state(0.2);
 let fixedMonths = $state(62);
 let oneTimeRedemption = $state(0);
 let refinancingFees = $state(0);
-let customPayment = $state(180);
+let customPayment = $state(214.32);
 let targetPayoffDate = $state('2045-12-31');
-let horizonCheckDate = $state('2034-05-31');
+let horizonCheckDate = $state('2032-12-31');
 let savedNotice = $state('');
 
 const loanContext = $derived.by(() => {
   if (!activeLoan) {
     return {
-      refinanceDate: '2029-06-01',
+      refinanceDate: '2027-11-01',
       balanceAtDate: 0,
       previousRate: 0,
       previousPayment: 0,
       previousPayoffDate: null as string | null,
     };
   }
-  const fixedEnd = activeLoan.fixedRateEndDate ?? '2029-05-31';
+  const fixedEnd = activeLoan.fixedRateEndDate ?? '2027-10-31';
   const res = schedule.loanResults[activeLoan.id];
   const untilEnd = res?.periods.filter((p) => p.date <= fixedEnd) ?? [];
   const lastPeriod = untilEnd[untilEnd.length - 1];

@@ -30,7 +30,7 @@ let {
 } = $props();
 
 let subTab = $state<'scenarios' | 'risk'>('scenarios');
-let riskStartDate = $state('2034-06-30');
+let riskStartDate = $state('2033-01-31');
 let riskPaymentOverride = $state<number>(0);
 
 const balanceAtRiskDate = $derived.by(() => {
@@ -86,7 +86,7 @@ function addCustomScenario() {
   const ratePct = 3.0 + project.scenarios.length * 0.5;
   const newScenario: Scenario = {
     id: `sc-${Date.now()}`,
-    name: `Szenario ${ratePct.toFixed(2).replace('.', ',')} % ab 2034`,
+    name: `Szenario ${ratePct.toFixed(2).replace('.', ',')} % ab 2033`,
     description: 'Manuell hinzugefügtes Zinsszenario (verändert Basisdaten nicht).',
     color: '#496e91',
     isBaseline: false,
@@ -99,7 +99,7 @@ function addCustomScenario() {
           {
             id: `ev-sc-${Date.now()}-${l.id}`,
             type: 'prolongation',
-            date: '2034-06-01',
+            date: '2033-01-01',
             status: 'simulated',
             label: `Anschluss (${ratePct.toFixed(2).replace('.', ',')} %)`,
             newNominalRate: ratePct / 100,

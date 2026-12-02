@@ -8,7 +8,14 @@ und [Semantic Versioning](https://semver.org/lang/de/). Vor 1.0 kann sich der Fu
 
 ### Added
 
+- **Darlehen:** Kreditart Ballonfinanzierung mit Laufzeit und Schlussrate. Die Monatsrate lässt genau die Schlussrate offen, die im letzten Monat fällig wird.
+- **Kauf oder Leasing:** Neuer Vergleichsrechner für Barkauf, Finanzierung und Kilometer- bzw. Restwertleasing über denselben Zeitraum, mit Wertverlust (zwei Parameter oder Stützpunkte), sonstigen Kosten je Variante, Zinseffekt der Kapitalbindung, gewerblicher Steuer, Kipppunkten und Empfindlichkeit. Rechenweg: [Rechenweg](https://kreditrechner.casoon.de/rechenweg/).
+- **Export:** Finanzierungsbericht als PDF zum Herunterladen, lokal im Browser erzeugt: Stand zum Stichtag, Restschuldverlauf, Ereignisse, Szenarien und jährliche Tilgungspläne.
 - **Projekt:** Erste Veröffentlichung des Finanzierungsstudios als statische Astro-App unter kreditrechner.casoon.de.
+
+### Changed
+
+- **Demo:** Das Eigenheim-Demo rechnet mit dem Referenzdatensatz aus dem Projektauftrag (Hauptdarlehen seit 2018, KfW seit 2019, Anschluss ab 2033). Neu ist das Demo „Hauskauf ab 2027“ mit Zinsen vom Dezember 2026.
 
 ### Fixed
 

@@ -21,39 +21,39 @@ import {
 } from './solver.ts';
 
 describe('Refinancing simulator', () => {
-  it('simulates KfW prolongation at 3.50% keeping 180.00 EUR rate', () => {
+  it('simulates KfW prolongation at 3.50% keeping 214.32 EUR rate', () => {
     const res = simulateRefinancing({
       kind: 'prolongation',
       mode: 'keep_payment',
-      refinanceDate: '2029-06-30',
-      balanceAtDate: 25901.11,
-      previousNominalRate: 0.012,
-      previousMonthlyPayment: 180.0,
+      refinanceDate: '2027-11-30',
+      balanceAtDate: 34525.0,
+      previousNominalRate: 0.015,
+      previousMonthlyPayment: 214.32,
       newNominalRate: 0.035,
-      fixedRateMonths: 60,
+      fixedRateMonths: 62,
       oneTimeRedemption: 0,
       refinancingFees: 0,
-      horizonCheckDate: '2034-05-31',
+      horizonCheckDate: '2032-12-31',
     });
 
-    expect(res.previousMonthlyInterest).toBeCloseTo(25.9, 1);
-    expect(res.newMonthlyInterest).toBeCloseTo(75.55, 1);
-    expect(res.newMonthlyRepayment).toBeCloseTo(104.45, 1);
+    expect(res.previousMonthlyInterest).toBeCloseTo(43.16, 1);
+    expect(res.newMonthlyInterest).toBeCloseTo(100.7, 1);
+    expect(res.newMonthlyRepayment).toBeCloseTo(113.62, 1);
     expect(res.insufficientPayment).toBe(false);
-    expect(Math.abs((res.balanceAtHorizon ?? 0) - 19062.8)).toBeLessThanOrEqual(250);
+    expect(Math.abs((res.balanceAtHorizon ?? 0) - 26815.58)).toBeLessThanOrEqual(250);
   });
 
   it('supports full redemption and zero future interest', () => {
     const res = simulateRefinancing({
       kind: 'full_redemption',
       mode: 'keep_payment',
-      refinanceDate: '2029-06-01',
-      balanceAtDate: 25901.11,
-      previousNominalRate: 0.012,
-      previousMonthlyPayment: 180.0,
+      refinanceDate: '2027-11-01',
+      balanceAtDate: 34525.0,
+      previousNominalRate: 0.015,
+      previousMonthlyPayment: 214.32,
       newNominalRate: 0.035,
       fixedRateMonths: 0,
-      oneTimeRedemption: 25901.11,
+      oneTimeRedemption: 34525.0,
       refinancingFees: 0,
     });
     expect(res.newPrincipal).toBe(0);
@@ -63,18 +63,18 @@ describe('Refinancing simulator', () => {
 });
 
 describe('Interest risk & scenarios', () => {
-  it('computes tipping point rate and 2034 interest risk matrix', () => {
+  it('computes tipping point rate and 2033 interest risk matrix', () => {
     const analysis = calculateInterestRiskAnalysis({
-      balanceAtDate: 122535.02,
-      startDate: '2034-06-30',
-      currentMonthlyPayment: 802.5,
-      baselineMonthlyInterest: 250.0,
+      balanceAtDate: 166550.76,
+      startDate: '2033-01-31',
+      currentMonthlyPayment: 934.57,
+      baselineMonthlyInterest: 300.0,
       rates: [0.025, 0.04, 0.05, 0.08],
     });
 
-    expect(analysis.tippingPointRate).toBeCloseTo(0.0786, 3);
+    expect(analysis.tippingPointRate).toBeCloseTo(0.0673, 3);
     const row4 = analysis.matrix.find((r) => r.nominalRate === 0.04);
-    expect(row4?.monthlyInterest).toBeCloseTo(408.45, 1);
+    expect(row4?.monthlyInterest).toBeCloseTo(555.17, 1);
     expect(row4?.rateInsufficient).toBe(false);
 
     const row8 = analysis.matrix.find((r) => r.nominalRate === 0.08);

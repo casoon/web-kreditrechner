@@ -36,5 +36,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         Umschuldungen und Zusammenführungen werden als strukturelle Veränderung der Finanzierung behandelt und nicht als zusätzliche Tilgung ausgewiesen. Für Zielplanungen nutzt die Engine geschlossene Formeln (z. B. <code>Zielrestschuld = Max. Monatszinsen × 12 / Sollzins</code>) sowie numerische Bisektion über die echte Perioden-Engine.
       </p>
     </section>
+
+    <section class="fs-card p-6 space-y-3">
+      <h2 class="text-lg font-semibold">4. Kauf, Finanzierung oder Leasing</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--color-muted);">
+        Barkauf, Finanzierung und Leasing laufen über denselben Zeitraum, die Leasinglaufzeit. Jeder Monat erhält einen Netto-Zahlungsstrom aus Kaufpreis, Anzahlung, Raten, Schlussrate, Leasing-Schlussabrechnung und den sonstigen Kosten, die der jeweiligen Variante zugeordnet sind. Am Ende wird der Marktwert des Fahrzeugs abgezogen, eine offene Restschuld hinzugerechnet.
+      </p>
+      <p class="text-sm leading-relaxed" style="color: var(--color-muted);">
+        Damit unterschiedliche Zahlungsprofile vergleichbar sind, wird jede Zahlung bis zum Laufzeitende mit dem Kalkulationszins aufgezinst: <code>Gesamtkosten = Σ Zahlung(t) × (1 + Zins / 12)^(Laufzeit − t) − Fahrzeugwert + Restschuld</code>. Wer bar kauft, verliert so die Erträge auf das gebundene Kapital. Ohne eigene Angabe gilt der Guthabenzins nach Abgeltungssteuer aus dem Liquiditätsprofil.
+      </p>
+      <p class="text-sm leading-relaxed" style="color: var(--color-muted);">
+        Der Fahrzeugwert folgt entweder zwei Parametern (Wertverlust im ersten Jahr, danach jährlich in Prozent) oder frei gesetzten Stützpunkten in Prozent vom Listenpreis, zwischen denen linear interpoliert wird. Beim Kilometerleasing werden Mehr- und Minderkilometer jenseits der Freigrenze abgerechnet, beim Restwertleasing die Differenz zwischen kalkuliertem Restwert und Marktwert; ein Mehrerlös fließt anteilig zurück. Eine Ballonfinanzierung zahlt die Rate <code>(P·q^n − B)·r / (q^n − 1)</code> und im letzten Monat zusätzlich die Schlussrate <code>B</code>.
+      </p>
+      <p class="text-sm leading-relaxed" style="color: var(--color-muted);">
+        Gewerblich mindern erstattete Vorsteuer und die Steuerersparnis aus Betriebsausgaben (AfA, Zinsen, Leasingraten, verteilte Sonderzahlung, Kosten) die Kosten. Am Ende wird ein fiktiver Verkauf zum Marktwert angesetzt: Umsatzsteuer auf den Erlös und Ertragsteuer auf den Unterschied zum Buchwert. Die Steuerwirkung fällt vereinfacht im Monat der Zahlung an. Die Besteuerung der Privatnutzung ist bei allen Varianten gleich und bleibt außen vor.
+      </p>
+    </section>
   </main>
 </BaseLayout>
