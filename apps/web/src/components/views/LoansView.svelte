@@ -14,6 +14,7 @@ import {
   type ProjectScheduleResult,
   type StichtagSnapshot,
 } from '../../lib/credit/types.ts';
+import KfwTemplatePicker from '../ui/KfwTemplatePicker.svelte';
 
 let {
   project,
@@ -80,16 +81,14 @@ $effect(() => {
   saveFeedback = '';
 });
 
-function saveSelectedLoan(e: Event) {
-  e.preventDefault();
-  if (!selectedLoan) return;
-
+/** Darlehen mit den aktuellen Eingaben des Editors */
+function buildLoanFromEditor(base: Loan): Loan {
   const bankBalanceNum = editBankBalance.trim() !== '' ? Number(editBankBalance) : undefined;
   const termNum = String(editTermMonths).trim() !== '' ? Math.round(Number(editTermMonths)) : 0;
   const balloonNum = String(editBalloon).trim() !== '' ? Number(editBalloon) : 0;
-  const updated: Loan = {
-    ...selectedLoan,
-    name: editName.trim() || selectedLoan.name,
+  return {
+    ...base,
+    name: editName.trim() || base.name,
     lender: editLender.trim(),
     type: editType,
     status: editStatus,
@@ -110,12 +109,19 @@ function saveSelectedLoan(e: Event) {
           }
         : undefined,
   };
+}
 
-  const nextProject: FinancingProject = {
+function storeLoan(updated: Loan) {
+  onUpdateProject({
     ...project,
     loans: project.loans.map((l) => (l.id === updated.id ? updated : l)),
-  };
-  onUpdateProject(nextProject);
+  });
+}
+
+function saveSelectedLoan(e: Event) {
+  e.preventDefault();
+  if (!selectedLoan) return;
+  storeLoan(buildLoanFromEditor(selectedLoan));
   saveFeedback = 'Änderungen lokal gespeichert.';
 }
 
@@ -366,6 +372,12 @@ const paidOffCount = $derived(project.loans.filter((l) => l.status === 'paid_off
             <label for="loan-grace" class="block text-xs font-semibold mb-1">Tilgungsfreie Monate</label>
             <input id="loan-grace" type="number" min="0" max="120" class="fs-input" bind:value={editGraceMonths} />
           </div>
+          {#if editType === 'kfw'}
+            <div>
+              <label for="loan-term" class="block text-xs font-semibold mb-1">Gesamtlaufzeit (Monate)</label>
+              <input id="loan-term" type="number" min="1" max="480" class="fs-input" bind:value={editTermMonths} />
+            </div>
+          {/if}
           {#if editType === 'balloon'}
             <div>
               <label for="loan-term" class="block text-xs font-semibold mb-1">Laufzeit bis Schlussrate (Monate)</label>
@@ -385,6 +397,16 @@ const paidOffCount = $derived(project.loans.filter((l) => l.status === 'paid_off
             <input id="loan-bank-date" type="date" class="fs-input" bind:value={editBankDate} />
           </div>
         </div>
+
+        {#if editType === 'kfw'}
+          {#key selectedLoan.id}
+            <KfwTemplatePicker
+              loan={selectedLoan}
+              getBaseLoan={() => buildLoanFromEditor(selectedLoan)}
+              onApplied={storeLoan}
+            />
+          {/key}
+        {/if}
 
         <div class="flex items-center justify-between pt-2">
           <span class="text-xs font-medium" style="color: var(--color-tilgung);">{saveFeedback}</span>

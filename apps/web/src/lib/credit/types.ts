@@ -132,6 +132,19 @@ export type SpecialRepaymentRight = z.infer<typeof SpecialRepaymentRightSchema>;
 export const FieldProvenanceSchema = z.record(z.string(), DataQualitySchema);
 export type FieldProvenance = z.infer<typeof FieldProvenanceSchema>;
 
+/** Herkunft einer übernommenen KfW-Programmvorlage (siehe `kfw.ts`) */
+export const KfwTemplateRefSchema = z.object({
+  programmeId: z.string().min(1),
+  variantId: z.string().min(1),
+  contractDate: IsoDateSchema,
+  /** Stand der gebündelten Programmdaten bei Übernahme */
+  catalogStand: IsoDateSchema,
+  /** Beginn des belegten Zinssatzes, falls einer übernommen wurde */
+  rateValidFrom: IsoDateSchema.optional(),
+  rateSourceRef: z.string().optional(),
+});
+export type KfwTemplateRef = z.infer<typeof KfwTemplateRefSchema>;
+
 export const LoanSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
@@ -164,6 +177,7 @@ export const LoanSchema = z.object({
   bankSnapshot: BankBalanceSnapshotSchema.optional(),
   events: z.array(FinancingEventSchema).default([]),
   provenance: FieldProvenanceSchema.default({}),
+  kfwTemplate: KfwTemplateRefSchema.optional(),
   note: z.string().optional(),
 });
 export type Loan = z.infer<typeof LoanSchema>;
