@@ -117,9 +117,7 @@ test.describe('Kreditrechner E2E & Accessibility', () => {
     await page.getByRole('button', { name: 'Darlehen', exact: true }).click();
     await page.getByRole('row', { name: /KfW-Wohneigentum \(124\)/ }).click();
     await expect(page.getByLabel('Förderprogramm')).toBeVisible();
-    // Nur die Programmvorlage; der übrige Darlehen-Editor ist hier nicht Gegenstand
     const loansResults = await new AxeBuilder({ page })
-      .include('fieldset:has(#kfw-programme)')
       .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
       .analyze();
     expect(loansResults.violations).toEqual([]);

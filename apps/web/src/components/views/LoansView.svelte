@@ -432,7 +432,7 @@ const paidOffCount = $derived(project.loans.filter((l) => l.status === 'paid_off
           </div>
           {#if selectedLoanResult?.bankSnapshotDeviation}
             <div class="p-3 rounded-md" style="background-color: var(--color-zinsen-soft);">
-              <div class="font-semibold" style="color: var(--color-zinsen);">Abweichung zum Bankauszug</div>
+              <div class="font-semibold">Abweichung zum Bankauszug</div>
               <div class="mt-1 tabular-nums">
                 Modelliert: {formatEur(selectedLoanResult.bankSnapshotDeviation.modeledBalance)}<br />
                 Bank ({formatDateDe(selectedLoanResult.bankSnapshotDeviation.date)}): {formatEur(selectedLoanResult.bankSnapshotDeviation.bankBalance)}<br />
