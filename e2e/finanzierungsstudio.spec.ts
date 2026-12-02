@@ -26,6 +26,27 @@ test.describe('Kreditrechner E2E & Accessibility', () => {
     // 02 / Darlehen + Tilgungspläne
     await page.getByRole('button', { name: 'Darlehen', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Darlehen verwalten' })).toBeVisible();
+
+    // KfW-Programmvorlage rückwirkend: KfW 124, Zusage im September 2017
+    await page.getByRole('row', { name: /KfW-Wohneigentum \(124\)/ }).click();
+    await page.getByLabel('Förderprogramm').selectOption('124');
+    await page.getByLabel('Laufzeitvariante').selectOption('25-3-10');
+    const zusage = page.getByLabel('Datum der Zusage');
+    await zusage.fill('2017-11-15');
+    await expect(page.getByTestId('kfw-rate')).toContainText('kein Sollzins belegt');
+    await expect(page.getByTestId('kfw-rate')).toContainText('1,65 % ab 27.06.2018');
+    await zusage.fill('2017-09-15');
+    await expect(page.getByTestId('kfw-rate')).toContainText('1,50 % (effektiv 1,51 %)');
+    await page.getByRole('button', { name: 'Vorlage übernehmen' }).click();
+    await expect(page.getByText('Vorlage übernommen und lokal gespeichert.')).toBeVisible();
+    await expect(
+      page.getByText(
+        'Nicht überschrieben, weil bestätigt: Erste Zahlung, Zinsbindung bis, Monatliche Rate.'
+      )
+    ).toBeVisible();
+    await expect(page.getByLabel('Nominaler Sollzins (%)')).toHaveValue('1.5');
+    await expect(page.getByLabel('Monatliche Rate (€)')).toHaveValue('214.32');
+
     await page.getByRole('button', { name: 'Tilgungspläne' }).click();
     await expect(page.getByRole('button', { name: 'CSV herunterladen' })).toBeVisible();
 
@@ -92,6 +113,16 @@ test.describe('Kreditrechner E2E & Accessibility', () => {
       .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
       .analyze();
     expect(results.violations).toEqual([]);
+
+    await page.getByRole('button', { name: 'Darlehen', exact: true }).click();
+    await page.getByRole('row', { name: /KfW-Wohneigentum \(124\)/ }).click();
+    await expect(page.getByLabel('Förderprogramm')).toBeVisible();
+    // Nur die Programmvorlage; der übrige Darlehen-Editor ist hier nicht Gegenstand
+    const loansResults = await new AxeBuilder({ page })
+      .include('fieldset:has(#kfw-programme)')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
+      .analyze();
+    expect(loansResults.violations).toEqual([]);
 
     await page.getByRole('button', { name: 'Kauf oder Leasing', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Kauf oder Leasing', level: 1 })).toBeVisible();
