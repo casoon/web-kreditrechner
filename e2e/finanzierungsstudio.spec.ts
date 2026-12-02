@@ -9,6 +9,12 @@ test.describe('Finanzierungsstudio E2E & Accessibility', () => {
     await expect(page.getByRole('heading', { name: 'Finanzierungsübersicht' })).toBeVisible();
     await expect(page.getByText('802,50 €')).toBeVisible();
 
+    // Project switch via dropdown
+    await page.getByLabel('Finanzierungsprojekt auswählen').selectOption('demo-fahrzeug');
+    await expect(page.getByText('572,70 €').first()).toBeVisible();
+    await page.getByLabel('Finanzierungsprojekt auswählen').selectOption('demo-eigenheim');
+    await expect(page.getByText('802,50 €')).toBeVisible();
+
     // Global Stichtag update
     const dateInput = page.getByLabel('Datum:');
     await dateInput.fill('2034-05-31');

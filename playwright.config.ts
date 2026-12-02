@@ -18,8 +18,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command:
-      'pnpm --filter @kreditrechner/web exec vite preview --outDir dist --port 5177 --strictPort',
+    command: 'pnpm --filter @kreditrechner/web exec astro preview --port 5177 --ignore-lock',
     port: 5177,
     reuseExistingServer: false,
   },
