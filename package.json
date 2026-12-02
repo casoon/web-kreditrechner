@@ -2,7 +2,7 @@
   "name": "web-kreditrechner",
   "version": "0.1.0",
   "private": true,
-  "description": "Finanzierungsstudio: Kredit- und Anschlussfinanzierungssimulator für langfristige private Finanzplanung",
+  "description": "Kreditrechner: Kredit- und Anschlussfinanzierungssimulator für langfristige private Finanzplanung",
   "author": "casoon",
   "license": "MIT",
   "packageManager": "pnpm@10.26.0",

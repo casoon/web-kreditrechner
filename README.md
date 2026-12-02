@@ -1,4 +1,4 @@
-# Finanzierungsstudio (`web-kreditrechner`)
+# Kreditrechner (`web-kreditrechner`)
 
 Live: [kreditrechner.casoon.de](https://kreditrechner.casoon.de)
 
@@ -35,7 +35,7 @@ pnpm test:e2e     # Playwright E2E- & WCAG 2.2 AA Barrierefreiheitstests
 
 ## Hinweis
 
-Finanzierungsstudio ist ein Planungssimulator für die private Finanzplanung und ersetzt keine verbindliche Bankabrechnung oder individuelle Finanz- bzw. Steuerberatung.
+Der Kreditrechner ist ein Planungssimulator für die private Finanzplanung und ersetzt keine verbindliche Bankabrechnung oder individuelle Finanz- bzw. Steuerberatung.
 
 ## Veröffentlichung
 

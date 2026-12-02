@@ -119,6 +119,31 @@ export async function saveSettings(settings: EngineSettings): Promise<void> {
   });
 }
 
+export async function loadDemoVersion(): Promise<number | undefined> {
+  try {
+    const db = await openDb();
+    const result = await new Promise<unknown>((resolve, reject) => {
+      const tx = db.transaction(STORE_META, 'readonly');
+      const req = tx.objectStore(STORE_META).get('demoVersion');
+      req.onsuccess = () => resolve(req.result?.value);
+      req.onerror = () => reject(req.error);
+    });
+    return typeof result === 'number' ? result : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export async function saveDemoVersion(version: number): Promise<void> {
+  const db = await openDb();
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(STORE_META, 'readwrite');
+    tx.objectStore(STORE_META).put({ key: 'demoVersion', value: version });
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
 export async function loadUiState(): Promise<PersistedUiState> {
   try {
     const db = await openDb();

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-test.describe('Finanzierungsstudio E2E & Accessibility', () => {
+test.describe('Kreditrechner E2E & Accessibility', () => {
   test('walks through all main views and verifies reference calculations', async ({ page }) => {
     await page.goto('/');
 

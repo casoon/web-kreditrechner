@@ -20,7 +20,7 @@ interface PickerWindow extends Window {
 
 const JSON_FILE_TYPES = [
   {
-    description: 'Finanzierungsstudio JSON-Datei',
+    description: 'Kreditrechner JSON-Datei',
     accept: { 'application/json': ['.json'] },
   },
 ];
@@ -35,7 +35,7 @@ export function isFileSystemAccessSupported(): boolean {
 
 export async function pickNewLinkedFile(
   initialContent: string,
-  suggestedName = 'finanzierungsstudio-daten.json'
+  suggestedName = 'kreditrechner-daten.json'
 ): Promise<LocalFileHandleLike | null> {
   const win = window as PickerWindow;
   if (!win.showSaveFilePicker) return null;

@@ -1,6 +1,11 @@
 <script lang="ts">
 import { onMount } from 'svelte';
-import { createDemoProject, createDemoProjects } from '../lib/credit/demo.ts';
+import {
+  createDemoProject,
+  createDemoProjects,
+  DEMO_DATA_VERSION,
+  refreshDemoProjects,
+} from '../lib/credit/demo.ts';
 import { serializeExportBundle } from '../lib/credit/export.ts';
 import { calculateProjectSchedule, getStichtagSnapshot } from '../lib/credit/schedule.ts';
 import {
@@ -11,8 +16,10 @@ import {
 import {
   clearAllLocalData,
   loadAllProjects,
+  loadDemoVersion,
   loadSettings,
   loadUiState,
+  saveDemoVersion,
   saveProject,
   saveSettings,
   saveUiState,
@@ -100,10 +107,11 @@ function persistUiStateNow() {
 }
 
 onMount(async () => {
-  const [storedProjects, storedSettings, storedUi] = await Promise.all([
+  const [loadedProjects, storedSettings, storedUi, storedDemoVersion] = await Promise.all([
     loadAllProjects(),
     loadSettings(),
     loadUiState(),
+    loadDemoVersion(),
   ]);
   if (storedSettings) {
     settings = storedSettings;
@@ -119,6 +127,15 @@ onMount(async () => {
     settings = EngineSettingsSchema.parse({ theme: fallbackTheme });
     applyTheme(settings.theme);
   }
+
+  // Outdated demo copies from earlier visits are replaced; user projects stay as they are.
+  let storedProjects = loadedProjects;
+  if (loadedProjects.length > 0 && storedDemoVersion !== DEMO_DATA_VERSION) {
+    const refreshed = refreshDemoProjects(loadedProjects, storedDemoVersion);
+    storedProjects = refreshed.projects;
+    for (const demo of refreshed.replaced) await saveProject(demo).catch(() => {});
+  }
+  saveDemoVersion(DEMO_DATA_VERSION).catch(() => {});
 
   if (storedProjects.length > 0) {
     projects = storedProjects;
@@ -292,7 +309,7 @@ function navigateTo(tab: string) {
     style="background-color: var(--color-nav);"
   >
     <div>
-      <div class="font-bold tracking-tight text-base">finanz / studio</div>
+      <div class="font-bold tracking-tight text-base">Kreditrechner</div>
       <div class="text-[10px] uppercase tracking-wider" style="color: var(--color-nav-muted);">
         Private Finanzplanung
       </div>
@@ -316,7 +333,7 @@ function navigateTo(tab: string) {
   >
     <div class="space-y-6">
       <div class="hidden lg:block">
-        <div class="font-bold tracking-tight text-xl">finanz / studio</div>
+        <div class="font-bold tracking-tight text-xl">Kreditrechner</div>
         <div class="text-[10px] uppercase tracking-widest mt-0.5" style="color: var(--color-nav-muted);">
           Private Finanzplanung
         </div>
@@ -521,7 +538,7 @@ function navigateTo(tab: string) {
       style="border-top: 1px solid var(--color-line); color: var(--color-muted);"
     >
       <span>
-        Finanzierungsstudio ist ein lokaler Finanzplanungssimulator — keine verbindliche Bankabrechnung oder Finanzberatung.
+        Der Kreditrechner ist ein lokaler Finanzplanungssimulator — keine verbindliche Bankabrechnung oder Finanzberatung.
       </span>
       <span>Zukünftige Zinssätze sind Szenarioannahmen, keine Prognosen.</span>
     </footer>

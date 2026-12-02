@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { createDemoProject, createDemoProjects } from './demo.ts';
+import {
+  createDemoProject,
+  createDemoProjects,
+  DEMO_DATA_VERSION,
+  refreshDemoProjects,
+} from './demo.ts';
 import { resolveLoanParameters } from './inference.ts';
 import { addMonths, isLeapYear } from './math.ts';
 import {
@@ -200,5 +205,20 @@ describe('Demo projects', () => {
         expect(result.loanResults[loan.id]?.periods.length).toBeGreaterThan(0);
       }
     }
+  });
+
+  it('replaces outdated stored demos, adds new ones and keeps user projects', () => {
+    const outdatedDemo = { ...createDemoProject(), name: 'Eigenheim (Demo)', loans: [] };
+    const own = { ...createDemoProject(), id: 'project-own', name: 'Mein Kredit' };
+    const { projects, replaced } = refreshDemoProjects([outdatedDemo, own], 1);
+
+    expect(replaced).toHaveLength(createDemoProjects().length);
+    expect(projects.find((p) => p.id === 'demo-eigenheim')?.name).toBe('Eigenheim mit KfW (Demo)');
+    expect(projects.some((p) => p.id === 'demo-hauskauf-2027')).toBe(true);
+    expect(projects.find((p) => p.id === 'project-own')?.name).toBe('Mein Kredit');
+
+    const current = refreshDemoProjects([outdatedDemo, own], DEMO_DATA_VERSION);
+    expect(current.replaced).toHaveLength(0);
+    expect(current.projects[0]?.name).toBe('Eigenheim (Demo)');
   });
 });

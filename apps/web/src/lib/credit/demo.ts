@@ -7,6 +7,12 @@ import { type FinancingProject, FinancingProjectSchema } from './types.ts';
  */
 const NOW = '2026-12-02T09:00:00.000Z';
 
+/**
+ * Version of the demo data. Increase it whenever a demo project changes, so stored
+ * copies in existing browsers are replaced on the next load (see `refreshDemoProjects`).
+ */
+export const DEMO_DATA_VERSION = 2;
+
 function baseline(): FinancingProject['scenarios'] {
   return [
     {
@@ -548,4 +554,19 @@ export function createDemoProjects(): FinancingProject[] {
     createCarProject(),
     createModernizationProject(),
   ];
+}
+
+/**
+ * Replaces stored demo projects with the current ones when the stored demo data version
+ * is outdated and adds demos that did not exist yet. User projects stay untouched.
+ */
+export function refreshDemoProjects(
+  stored: FinancingProject[],
+  storedVersion: number | undefined
+): { projects: FinancingProject[]; replaced: FinancingProject[] } {
+  if (storedVersion === DEMO_DATA_VERSION) return { projects: stored, replaced: [] };
+  const demos = createDemoProjects();
+  const demoIds = new Set(demos.map((d) => d.id));
+  const userProjects = stored.filter((p) => !demoIds.has(p.id));
+  return { projects: [...demos, ...userProjects], replaced: demos };
 }

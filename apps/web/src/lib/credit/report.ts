@@ -214,7 +214,7 @@ export function reportDocument(input: CreditReportInput): Document {
     {
       type: 'row',
       children: [
-        { ...text('FINANZ / STUDIO', 8, true, colors.muted), common: { flex: 1 } } as Element,
+        { ...text('KREDITRECHNER', 8, true, colors.muted), common: { flex: 1 } } as Element,
         text(`${project.name} · Stichtag ${formatDateDe(stichtag)}`, 8, true, colors.muted),
       ],
     },
@@ -474,7 +474,7 @@ export function reportDocument(input: CreditReportInput): Document {
     margin: { top: 32, bottom: 32, left: 36, right: 36 },
     metadata: {
       title: `Finanzierungsbericht – ${project.name}`,
-      author: 'Finanzierungsstudio',
+      author: 'Kreditrechner',
       creator: 'Lightweight PDF 0.3.1',
       subject: `Stichtag ${formatDateDe(stichtag)}`,
     },

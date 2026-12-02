@@ -100,10 +100,10 @@ async function handleExportJson(encrypted: boolean) {
         return;
       }
       const enc = await encryptExportJson(plain, encryptPassword);
-      triggerDownload(enc, 'finanzierungsstudio-backup.enc.json', 'application/json');
+      triggerDownload(enc, 'kreditrechner-backup.enc.json', 'application/json');
       statusMessage = 'Verschlüsseltes Backup (AES-256-GCM) heruntergeladen.';
     } else {
-      triggerDownload(plain, 'finanzierungsstudio-backup.json', 'application/json');
+      triggerDownload(plain, 'kreditrechner-backup.json', 'application/json');
       statusMessage = 'Vollständiger JSON-Export heruntergeladen.';
     }
   } catch (err) {

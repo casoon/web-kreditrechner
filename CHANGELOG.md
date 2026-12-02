@@ -11,13 +11,15 @@ und [Semantic Versioning](https://semver.org/lang/de/). Vor 1.0 kann sich der Fu
 - **Darlehen:** Kreditart Ballonfinanzierung mit Laufzeit und Schlussrate. Die Monatsrate lässt genau die Schlussrate offen, die im letzten Monat fällig wird.
 - **Kauf oder Leasing:** Neuer Vergleichsrechner für Barkauf, Finanzierung und Kilometer- bzw. Restwertleasing über denselben Zeitraum, mit Wertverlust (zwei Parameter oder Stützpunkte), sonstigen Kosten je Variante, Zinseffekt der Kapitalbindung, gewerblicher Steuer, Kipppunkten und Empfindlichkeit. Rechenweg: [Rechenweg](https://kreditrechner.casoon.de/rechenweg/).
 - **Export:** Finanzierungsbericht als PDF zum Herunterladen, lokal im Browser erzeugt: Stand zum Stichtag, Restschuldverlauf, Ereignisse, Szenarien und jährliche Tilgungspläne.
-- **Projekt:** Erste Veröffentlichung des Finanzierungsstudios als statische Astro-App unter kreditrechner.casoon.de.
+- **Projekt:** Erste Veröffentlichung des Kreditrechners als statische Astro-App unter kreditrechner.casoon.de.
 
 ### Changed
 
 - **Demo:** Das Eigenheim-Demo rechnet mit den Daten aus dem Finanzierungsreport vom 02.12.2026: Hauptdarlehen mit Tilgung seit Dezember 2017, KfW 124 seit 2019, bestätigte Banksalden als Ausgangspunkt, Anschluss ab 2033. Neu ist das Demo „Hauskauf ab 2027“ mit Zinsen vom Dezember 2026.
+- **Projekt:** Die App heißt jetzt „Kreditrechner“ statt „Finanzierungsstudio“; Exportdateien heißen `kreditrechner-*.json`. Gespeicherte Projekte bleiben erhalten.
 
 ### Fixed
 
+- **Demo:** Veraltete Demo-Projekte im Browserspeicher werden beim Laden durch die aktuelle Fassung ersetzt; eigene Projekte bleiben unverändert.
 - **Sicherheit:** Die Content-Security-Policy kommt als Meta-Tag mit Hashes statt als Header; vorher blockierte sie die Hydration, und die App blieb im Deployment ohne Interaktion.
 - **CI:** Der E2E-Server startet mit `astro preview`.
