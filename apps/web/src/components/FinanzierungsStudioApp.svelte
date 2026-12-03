@@ -32,11 +32,13 @@ import LoansView from './views/LoansView.svelte';
 import OverviewView from './views/OverviewView.svelte';
 import RefinancingView from './views/RefinancingView.svelte';
 import ScenariosRiskView from './views/ScenariosRiskView.svelte';
+import WhatIfView from './views/WhatIfView.svelte';
 
 type NavTab =
   | 'overview'
   | 'loans'
   | 'refinancing'
+  | 'whatif'
   | 'scenarios'
   | 'acquisition'
   | 'goals'
@@ -47,6 +49,7 @@ const VALID_TABS = new Set<NavTab>([
   'overview',
   'loans',
   'refinancing',
+  'whatif',
   'scenarios',
   'acquisition',
   'goals',
@@ -58,6 +61,7 @@ const NAV_ITEMS: Array<{ id: NavTab; label: string; group: 'project' | 'data' }>
   { id: 'overview', label: 'Übersicht', group: 'project' },
   { id: 'loans', label: 'Darlehen', group: 'project' },
   { id: 'refinancing', label: 'Anschlussfinanzierung', group: 'project' },
+  { id: 'whatif', label: 'Was wäre wenn', group: 'project' },
   { id: 'scenarios', label: 'Szenarien', group: 'project' },
   { id: 'acquisition', label: 'Kauf oder Leasing', group: 'project' },
   { id: 'goals', label: 'Zielplanung', group: 'project' },
@@ -468,6 +472,15 @@ function navigateTo(tab: string) {
           project={activeProject}
           {schedule}
           onUpdateProject={handleUpdateProject}
+        />
+      {:else if activeTab === 'whatif'}
+        <WhatIfView
+          project={activeProject}
+          {schedule}
+          {stichtag}
+          {settings}
+          onUpdateProject={handleUpdateProject}
+          onNavigate={navigateTo}
         />
       {:else if activeTab === 'scenarios'}
         <ScenariosRiskView

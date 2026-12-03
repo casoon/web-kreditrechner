@@ -10,6 +10,7 @@ Interaktiver, vollständig lokaler Kredit- und Anschlussfinanzierungssimulator a
 - **Deterministische Finanzengine**: Periodengenaue Berechnung mit `Decimal.js`, dokumentierter Cent-Rundung, Bank-Restschuld-Override, chronologischer Ereignis-Pipeline und automatischer Ableitung fehlender Werte.
 - **Dashboard & Globaler Stichtagsregler**: Interaktive Zeitachse (z. B. 2018–2056) mit sofortiger Aktualisierung aller Kennzahlen, Kurven und Kreditstatus.
 - **Anschlussfinanzierungssimulator**: 10 Anschlussarten (Prolongation, Umschuldung, Teil-/Vollablösung, Zusammenführung, Forward-Darlehen, variabel u. a.) und 6 Berechnungsmodi.
+- **Was wäre wenn**: Sondertilgungen (einmalig oder jährlich) und Ratenpausen je Darlehen unter drei Anschlusszinsen durchrechnen, mit Hinweis auf das Sondertilgungsrecht; als Szenario speicherbar.
 - **Szenarien & Zinsrisiko**: Non-destruktive Szenarien, Zinsmatrix (0–10 %), Kipppunkt-Rechner und Zinsrisiko-Heatmap.
 - **Kauf oder Leasing**: Vergleichsrechner für Barkauf, Finanzierung (auch mit Schlussrate) und Kilometer- bzw. Restwertleasing über denselben Zeitraum – mit Wertverlust (zwei Parameter oder Stützpunkte), sonstigen Kosten je Variante, Zinseffekt der Kapitalbindung, gewerblicher Steuer (Vorsteuer, AfA, Betriebsausgaben) und Kipppunkten.
 - **Zielplanung & Liquidität**: Rückwärtsrechner (Kapitalbedarf für Zinsgrenze, Zielrate, Sparrate, max. Anschlusszins) sowie Liquiditäts- & Anlagensimulator inkl. Abgeltungssteuer, Sparerpauschbetrag und Break-even.

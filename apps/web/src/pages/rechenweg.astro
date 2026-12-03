@@ -35,6 +35,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p class="text-sm leading-relaxed" style="color: var(--color-muted);">
         Umschuldungen und Zusammenführungen werden als strukturelle Veränderung der Finanzierung behandelt und nicht als zusätzliche Tilgung ausgewiesen. Für Zielplanungen nutzt die Engine geschlossene Formeln (z. B. <code>Zielrestschuld = Max. Monatszinsen × 12 / Sollzins</code>) sowie numerische Bisektion über die echte Perioden-Engine.
       </p>
+      <p class="text-sm leading-relaxed" style="color: var(--color-muted);">
+        „Was wäre wenn“ rechnet ein Darlehen zweimal mit derselben Perioden-Engine: einmal unverändert, einmal mit den eingetragenen Sondertilgungen (einmalig bzw. jährlich zum 31.12.) und Ratenänderungen als simulierte Ereignisse. Der gewählte Anschlusszins ersetzt alle angenommenen Zinssätze nach dem Stichtag; endet eine Zinsbindung ohne eingetragenen Anschluss, gilt er ab dem Folgetag. Bestätigte und geplante Ereignisse bleiben unverändert. Eine Rate unter den Monatszinsen wird als Tilgungsaussetzung gerechnet: Die Zinsen gelten als gezahlt, die Restschuld wächst nicht. Sondertilgungen vor Zinsbindungsende werden je Kalenderjahr mit dem hinterlegten Sondertilgungsrecht (Betrag bzw. Prozent der Darlehenssumme, der kleinere Wert) verglichen; eine Vorfälligkeitsentschädigung ist nicht eingerechnet.
+      </p>
     </section>
 
     <section class="fs-card p-6 space-y-3">

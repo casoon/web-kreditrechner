@@ -35,3 +35,12 @@ Reiner Vergleichsrechner: `project.acquisition` speichert nur die Eingaben, Darl
 - **3-Wege-Finanzierung**: `guaranteedBuyback` setzt den Endwert auf `max(Marktwert, Schlussrate)`.
 - **Gewerblich**: Vorsteuer auf alle Posten mit Umsatzsteuer; AfA linear über `depreciationMonths` auf den Nettokaufpreis; Zinsen, Gebühren, Leasingraten, Abrechnung und Kosten netto als Betriebsausgaben; Sonderzahlung optional über die Laufzeit verteilt. Steuerwirkung im Monat der Zahlung (Vereinfachung). Privatnutzung (1-%-/0,25-%-Regel) ist variantenunabhängig und nicht modelliert.
 - **Kipppunkte**: Bisektion über einen Faktor auf die Wertkurve (0–300 %) bzw. über die Jahresfahrleistung (0–200.000 km); Empfindlichkeit für Fahrzeugwert ±10 % und ±20 %.
+
+## Was wäre wenn (`whatif.ts`)
+
+- Je Anschlusszins zwei Läufe von `calculateLoanSchedule` für ein Darlehen: unverändert und mit den Änderungen als simulierte Ereignisse (`special_repayment`, `rate_change`). Das Darlehen selbst bleibt unverändert.
+- Anschlusszins: ersetzt `newNominalRate` aller simulierten Ereignisse nach dem Stichtag. Endet `fixedRateEndDate` nach dem Stichtag ohne zinssetzendes Ereignis ab diesem Datum, entsteht ein `interest_change` am Folgetag.
+- Jährliche Sondertilgung jeweils zum 31.12.; Ratenänderung mit `rate_change` zu Beginn und Rückkehr zur dann geltenden Rate nach Ablauf.
+- Rate unter den Monatszinsen: Tilgungsaussetzung (Zinsen gelten als gezahlt, keine negative Tilgung).
+- Sondertilgungsrecht: Summe je Kalenderjahr vor Zinsbindungsende (einschließlich eingetragener Sondertilgungen) gegen `maxAnnualAmount` bzw. `maxAnnualPercent × principal`, der kleinere Wert. Ohne Recht wird jede Sondertilgung vor Zinsbindungsende gemeldet. Vorfälligkeitsentschädigung wird nicht berechnet.
+- `buildWhatIfScenario` erzeugt ein Szenario mit `replaceSimulatedEvents`, das im Szenarienvergleich identisch rechnet.

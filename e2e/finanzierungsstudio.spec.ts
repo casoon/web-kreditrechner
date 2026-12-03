@@ -56,6 +56,13 @@ test.describe('Kreditrechner E2E & Accessibility', () => {
     await page.getByLabel('Neuer Sollzins (%)').fill('4.5');
     await expect(page.getByText('Ratenaufteilung am Anschlussdatum')).toBeVisible();
 
+    // Was wäre wenn
+    await page.getByRole('button', { name: 'Was wäre wenn', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Was wäre wenn', level: 1 })).toBeVisible();
+    await page.getByLabel('Betrag (€)').first().fill('20000');
+    await expect(page.getByRole('columnheader', { name: 'Mit Änderungen' })).toBeVisible();
+    await expect(page.getByRole('cell', { name: /weniger$/ }).first()).toBeVisible();
+
     // 04 / Szenarien & Zinsrisiko
     await page.getByRole('button', { name: 'Szenarien', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Szenarien und Zinsrisiko' })).toBeVisible();
@@ -129,6 +136,15 @@ test.describe('Kreditrechner E2E & Accessibility', () => {
       .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
       .analyze();
     expect(acquisitionResults.violations).toEqual([]);
+
+    await page.getByRole('button', { name: 'Was wäre wenn', exact: true }).click();
+    await page.getByLabel('Betrag (€)').first().fill('20000');
+    await page.getByLabel('Rate für einige Monate senken, aussetzen oder erhöhen').check();
+    await expect(page.getByText(/deckt die Zinsen nicht/)).toBeVisible();
+    const whatIfResults = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
+      .analyze();
+    expect(whatIfResults.violations).toEqual([]);
 
     await page.goto('/rechenweg/');
     await expect(

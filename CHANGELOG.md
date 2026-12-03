@@ -8,6 +8,7 @@ und [Semantic Versioning](https://semver.org/lang/de/). Vor 1.0 kann sich der Fu
 
 ### Added
 
+- **Was wäre wenn:** Neue Ansicht: Sondertilgungen (einmalig oder jährlich) und eine geänderte oder ausgesetzte Rate unter drei Anschlusszinsen durchrechnen, mit Hinweis auf das Sondertilgungsrecht; als Szenario speicherbar. Rechenweg: [Rechenweg](https://kreditrechner.casoon.de/rechenweg/).
 - **Darlehen:** KfW-Programmvorlagen (124, 300, 308, 297/298, 261, 159 sowie die eingestellten 153, 151, 152) füllen Laufzeit, Anlaufjahre, Zinsbindung und den Sollzins zum Datum der Zusage vor, auch rückwirkend aus archivierten Fassungen des KfW-Konditionenanzeigers. Details: [Datenmodell](https://github.com/casoon/web-kreditrechner/blob/main/docs/DATA_MODEL.md#kfw-programmvorlagen).
 - **Darlehen:** Kreditart Ballonfinanzierung mit Laufzeit und Schlussrate. Die Monatsrate lässt genau die Schlussrate offen, die im letzten Monat fällig wird.
 - **Kauf oder Leasing:** Neuer Vergleichsrechner für Barkauf, Finanzierung und Kilometer- bzw. Restwertleasing über denselben Zeitraum, mit Wertverlust (zwei Parameter oder Stützpunkte), sonstigen Kosten je Variante, Zinseffekt der Kapitalbindung, gewerblicher Steuer, Kipppunkten und Empfindlichkeit. Rechenweg: [Rechenweg](https://kreditrechner.casoon.de/rechenweg/).
