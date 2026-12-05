@@ -198,6 +198,7 @@ const timelineMarkers = $derived.by(() => {
     <div class="lg:col-span-8">
       <LineChart
         title="Restschuld im Zeitverlauf"
+        headingLevel={2}
         subtitle="Gesamtverschuldung und Einzeldarlehen · vertikale Linie markiert Stichtag"
         labels={balanceChartData.labels}
         series={balanceChartData.series}
@@ -305,6 +306,7 @@ const timelineMarkers = $derived.by(() => {
   <!-- Cumulative Costs Chart -->
   <LineChart
     title="Kumulierte Finanzierungskosten"
+    headingLevel={2}
     subtitle="Getilgtes Kapital im Verhältnis zu gezahlten und simulierten Zinsen"
     labels={cumulativeChartData.labels}
     series={cumulativeChartData.series}

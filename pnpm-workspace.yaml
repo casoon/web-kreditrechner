@@ -1,6 +1,10 @@
 packages:
   - "apps/*"
 
+# Reviewed install scripts: astro-post-audit downloads its audit binary (SHA-256 checked).
+onlyBuiltDependencies:
+  - "@casoon/astro-post-audit"
+
 catalog:
   # Astro & Svelte (aligned with web-solarrechner)
   astro: ^7.4.13
@@ -20,6 +24,15 @@ catalog:
   "@casoon/chartlet": 0.28.0
   "@casoon/opengrid": 0.20.2
   "@casoon/lightweight-pdf": 0.3.1
+
+  # Site files, JSON-LD and post-build audit
+  "@casoon/astro-post-audit": ^0.12.0
+  "@casoon/astro-site-files": ^0.9.1
+  "@casoon/astro-structured-data": ^2.10.0
+
+  # Open Graph image at build time (HTML to SVG to PNG)
+  satori: ^0.63.2
+  "@resvg/resvg-js": ^2.6.2
 
   # Fonts (self-hosted, zero external requests)
   "@fontsource/inter": ^5.2.8

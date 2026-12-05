@@ -330,7 +330,7 @@ function navigateTo(tab: string) {
   </header>
 
   <!-- Sidebar (PDF Dunkelpetrol #183d3b) -->
-  <aside
+  <nav
     class="{mobileNavOpen ? 'flex' : 'hidden'} lg:flex flex-col justify-between w-full lg:w-64 shrink-0 p-5"
     style="background-color: var(--color-nav); color: var(--color-nav-text);"
     aria-label="Hauptnavigation"
@@ -370,7 +370,7 @@ function navigateTo(tab: string) {
       </div>
 
       <!-- Project Navigation -->
-      <nav class="space-y-1" aria-label="Projektbereiche">
+      <div class="space-y-1" role="group" aria-label="Projektbereiche">
         {#each NAV_ITEMS.filter((i) => i.group === 'project') as item}
           <button
             type="button"
@@ -384,7 +384,7 @@ function navigateTo(tab: string) {
             {item.label}
           </button>
         {/each}
-      </nav>
+      </div>
 
       <!-- Data Navigation -->
       <div class="space-y-1 pt-2">
@@ -433,12 +433,14 @@ function navigateTo(tab: string) {
         <a href="/ueber/" class="hover:underline" style="color: var(--color-nav-muted);">Über & Datenschutz</a>
       </div>
     </div>
-  </aside>
+  </nav>
 
   <!-- Main Workspace -->
   <div class="flex-1 flex flex-col min-w-0">
     <!-- Top Breadcrumb Bar (PDF) -->
     <div
+      role="region"
+      aria-label="Aktueller Bereich"
       class="flex flex-wrap items-center justify-between gap-2 px-6 py-3.5 text-sm"
       style="background-color: var(--color-card); border-bottom: 1px solid var(--color-line);"
     >

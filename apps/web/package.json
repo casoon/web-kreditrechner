@@ -6,7 +6,8 @@
   "scripts": {
     "predev": "node scripts/sync-assets.mjs",
     "dev": "astro dev",
-    "build": "node scripts/sync-assets.mjs && astro build",
+    "generate:og": "node scripts/generate-og.ts",
+    "build": "node scripts/sync-assets.mjs && node scripts/generate-og.ts && astro build",
     "preview": "astro preview",
     "type-check": "astro check && tsc --noEmit",
     "test:unit": "vitest run",
@@ -15,6 +16,8 @@
   },
   "dependencies": {
     "@astrojs/svelte": "catalog:",
+    "@casoon/astro-site-files": "catalog:",
+    "@casoon/astro-structured-data": "catalog:",
     "@casoon/chartlet": "catalog:",
     "@casoon/lightweight-pdf": "catalog:",
     "@casoon/opengrid": "catalog:",
@@ -28,7 +31,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "catalog:",
+    "@casoon/astro-post-audit": "catalog:",
+    "@resvg/resvg-js": "catalog:",
     "@types/node": "catalog:",
+    "satori": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }

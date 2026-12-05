@@ -14,15 +14,22 @@ und [Semantic Versioning](https://semver.org/lang/de/). Vor 1.0 kann sich der Fu
 - **Kauf oder Leasing:** Neuer Vergleichsrechner für Barkauf, Finanzierung und Kilometer- bzw. Restwertleasing über denselben Zeitraum, mit Wertverlust (zwei Parameter oder Stützpunkte), sonstigen Kosten je Variante, Zinseffekt der Kapitalbindung, gewerblicher Steuer, Kipppunkten und Empfindlichkeit. Rechenweg: [Rechenweg](https://kreditrechner.casoon.de/rechenweg/).
 - **Export:** Finanzierungsbericht als PDF zum Herunterladen, lokal im Browser erzeugt: Stand zum Stichtag, Restschuldverlauf, Ereignisse, Szenarien und jährliche Tilgungspläne.
 - **Projekt:** Erste Veröffentlichung des Kreditrechners als statische Astro-App unter kreditrechner.casoon.de.
+- **SEO:** `sitemap.xml`, `robots.txt`, `llms.txt`, `.well-known/security.txt` und `humans.txt` werden beim Build erzeugt; jede Seite hat Canonical, Open-Graph- und Twitter-Tags sowie JSON-LD (`WebSite`, `WebPage`, Breadcrumbs) mit Veröffentlichungs- und Änderungsdatum aus Git, die 404-Seite ist `noindex`.
+- **SEO:** Ein Vorschaubild für geteilte Links zeigt die Restschuld des Demos „Hauskauf ab 2027“ und wird beim Build mit der Rechenengine erzeugt.
+- **Seiten:** Rechenweg, Über und die 404-Seite haben eine Kopfzeile mit Navigation und eine Fußzeile mit Links zu Quellcode und Impressum.
 
 ### Changed
 
 - **Demo:** Das Eigenheim-Demo rechnet mit den Daten aus dem Finanzierungsreport vom 02.12.2026: Hauptdarlehen mit Tilgung seit Dezember 2017, KfW 124 seit 2019, bestätigte Banksalden als Ausgangspunkt, Anschluss ab 2033. Neu ist das Demo „Hauskauf ab 2027“ mit Zinsen vom Dezember 2026.
 - **Projekt:** Die App heißt jetzt „Kreditrechner“ statt „Finanzierungsstudio“; Exportdateien heißen `kreditrechner-*.json`. Gespeicherte Projekte bleiben erhalten.
+- **Contributors:** Nach jedem Build prüft `@casoon/astro-post-audit` SEO, Links, Barrierefreiheit und HTML; Fehler brechen den Build ab.
 
 ### Fixed
 
+- **Barrierefreiheit:** Die Diagrammtitel der Übersicht sind Überschriften zweiter Ebene; die Gliederung springt nicht mehr von h1 auf h3.
+- **Barrierefreiheit:** Die Seitenleiste der App ist als Hauptnavigation ausgezeichnet, die Leiste mit Projekt und Bereich als eigene Region; Screenreader finden beide über die Landmarken.
 - **Darlehen:** Die Überschrift „Abweichung zum Bankauszug“ hat jetzt ausreichenden Kontrast (WCAG 2.2 AA).
 - **Demo:** Veraltete Demo-Projekte im Browserspeicher werden beim Laden durch die aktuelle Fassung ersetzt; eigene Projekte bleiben unverändert.
+- **Sicherheit:** Das Skript für den gespeicherten Dunkelmodus liegt als Datei vor statt inline im `<head>`; inline lief es vor dem CSP-Meta-Tag und damit ungeschützt.
 - **Sicherheit:** Die Content-Security-Policy kommt als Meta-Tag mit Hashes statt als Header; vorher blockierte sie die Hydration, und die App blieb im Deployment ohne Interaktion.
 - **CI:** Der E2E-Server startet mit `astro preview`.

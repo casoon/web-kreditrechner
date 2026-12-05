@@ -49,3 +49,6 @@ PRODUCT.md
 
 # Bundled vendor assets, synced from pinned packages
 apps/web/public/vendor/
+
+# Generated at build time (scripts/generate-og.ts)
+apps/web/public/og/

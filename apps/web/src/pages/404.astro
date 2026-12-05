@@ -2,13 +2,16 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Seite nicht gefunden — Kreditrechner">
-  <main id="main-content" class="min-h-screen flex flex-col items-center justify-center px-5 text-center space-y-4">
+<BaseLayout title="Seite nicht gefunden — Kreditrechner" description="Die aufgerufene Adresse existiert im Kreditrechner nicht." noindex>
+  <main id="main-content" class="flex flex-col items-center justify-center px-5 py-20 text-center space-y-4">
     <p class="text-xs font-semibold uppercase tracking-widest" style="color: var(--color-muted);">404</p>
     <h1 class="text-2xl font-bold tracking-tight">Diese Seite wurde nicht gefunden</h1>
     <p class="text-sm max-w-md" style="color: var(--color-muted);">
-      Die aufgerufene Adresse existiert im Kreditrechner nicht.
+      Die aufgerufene Adresse existiert im Kreditrechner nicht. Vielleicht wurde sie verschoben oder falsch eingegeben. Ihre gespeicherten Projekte im Browser sind davon nicht betroffen.
     </p>
     <a href="/" class="fs-btn-primary inline-block no-underline">Zur Übersicht</a>
+    <p class="text-sm" style="color: var(--color-muted);">
+      Oder direkt zu <a href="/rechenweg/" class="underline">Rechenweg & Methodik</a> und <a href="/ueber/" class="underline">Über & Datenschutz</a>.
+    </p>
   </main>
 </BaseLayout>

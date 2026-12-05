@@ -15,6 +15,7 @@ let {
   series,
   height = 240,
   highlightLabel = '',
+  headingLevel = 3,
 }: {
   title: string;
   subtitle?: string;
@@ -22,6 +23,8 @@ let {
   series: ChartSeries[];
   height?: number;
   highlightLabel?: string;
+  /** Level of the title heading in the page outline. */
+  headingLevel?: 2 | 3;
 } = $props();
 
 let showTable = $state(false);
@@ -88,7 +91,7 @@ const xTickIndices = $derived.by(() => {
 <div class="fs-card p-5">
   <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
     <div>
-      <h3 class="text-base font-semibold tracking-tight">{title}</h3>
+      <svelte:element this={`h${headingLevel}`} class="text-base font-semibold tracking-tight">{title}</svelte:element>
       {#if subtitle}
         <p class="text-xs mt-0.5" style="color: var(--color-muted);">{subtitle}</p>
       {/if}
