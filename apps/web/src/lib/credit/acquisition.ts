@@ -6,6 +6,7 @@ import {
   type AcquisitionComparison,
   type AcquisitionVariantKind,
   type LiquidityProfile,
+  type Loan,
   type LoanScheduleResult,
   LoanSchema,
   type RoundingMode,
@@ -556,15 +557,26 @@ export function compareAcquisition(
   };
 }
 
-/** Startwerte, wenn ein Projekt noch keinen Vergleich hat. */
+/**
+ * Startwerte, wenn ein Projekt noch keinen Vergleich hat. Hat das Projekt genau einen
+ * Kredit, übernimmt die Variante „Finanzierter Kauf“ dessen Betrag, Zins, Laufzeit und
+ * Schlussrate; Startdatum ist ein Monat vor der ersten Rate, der Zeitraum die Laufzeit.
+ */
 export function createDefaultAcquisition(project: {
   purchasePrice?: number;
+  loans?: Loan[];
 }): AcquisitionComparison {
   const price = project.purchasePrice ?? 42000;
+  const loan = project.loans?.length === 1 ? project.loans[0] : undefined;
+  const term =
+    loan?.termMonths !== undefined && loan.termMonths >= 6 && loan.termMonths <= 120
+      ? loan.termMonths
+      : 48;
+  const firstPayment = loan?.firstPaymentDate ?? loan?.repaymentStartDate;
   return {
     assetName: 'Fahrzeug',
-    startDate: '2027-01-31',
-    horizonMonths: 48,
+    startDate: firstPayment ? addMonths(firstPayment, -1, true) : '2027-01-31',
+    horizonMonths: term,
     listPrice: Math.round(price / 0.92),
     purchasePrice: price,
     annualKm: 15000,
@@ -580,10 +592,10 @@ export function createDefaultAcquisition(project: {
     cash: { enabled: true },
     financed: {
       enabled: true,
-      downPayment: Math.round(price * 0.2),
-      nominalRate: 0.0499,
-      termMonths: 48,
-      balloonPayment: 0,
+      downPayment: loan ? Math.max(0, price - loan.principal) : Math.round(price * 0.2),
+      nominalRate: loan?.nominalRate ?? 0.0499,
+      termMonths: term,
+      balloonPayment: loan?.balloonPayment ?? 0,
       oneTimeFee: 0,
       guaranteedBuyback: false,
     },

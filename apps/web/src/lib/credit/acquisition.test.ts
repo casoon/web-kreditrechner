@@ -340,4 +340,32 @@ describe('Startwerte', () => {
     expect(res.variants).toHaveLength(3);
     expect(res.cheapest).not.toBeNull();
   });
+
+  it('übernimmt den einzigen Kredit des Projekts in die Finanzierung', () => {
+    const loan = LoanSchema.parse({
+      id: 'l1',
+      name: 'Ratenkredit',
+      type: 'installment',
+      principal: 30000,
+      firstPaymentDate: '2025-10-31',
+      nominalRate: 0.0549,
+      termMonths: 60,
+    });
+    const comp = createDefaultAcquisition({ purchasePrice: 38500, loans: [loan] });
+    expect(comp.startDate).toBe('2025-09-30');
+    expect(comp.horizonMonths).toBe(60);
+    expect(comp.financed).toMatchObject({ downPayment: 8500, nominalRate: 0.0549, termMonths: 60 });
+    const res = compareAcquisition(comp, profile);
+    const financed = res.variants.find((v) => v.kind === 'financed');
+    expect(financed).toBeDefined();
+  });
+
+  it('bleibt bei mehreren Krediten bei den Standardwerten', () => {
+    const loans = [1, 2].map((i) =>
+      LoanSchema.parse({ id: `l${i}`, name: `Kredit ${i}`, principal: 10000, termMonths: 60 })
+    );
+    const comp = createDefaultAcquisition({ purchasePrice: 38500, loans });
+    expect(comp.horizonMonths).toBe(48);
+    expect(comp.financed.downPayment).toBe(7700);
+  });
 });
