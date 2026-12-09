@@ -31,6 +31,7 @@ und [Semantic Versioning](https://semver.org/lang/de/). Vor 1.0 kann sich der Fu
 - **Barrierefreiheit:** Die Seitenleiste der App ist als Hauptnavigation ausgezeichnet, die Leiste mit Projekt und Bereich als eigene Region; Screenreader finden beide über die Landmarken.
 - **Darlehen:** Die Überschrift „Abweichung zum Bankauszug“ hat jetzt ausreichenden Kontrast (WCAG 2.2 AA).
 - **Demo:** Veraltete Demo-Projekte im Browserspeicher werden beim Laden durch die aktuelle Fassung ersetzt; eigene Projekte bleiben unverändert.
+- **SEO:** Im JSON-LD zeigt der Herausgeber CASOON auf www.casoon.de statt auf den Kreditrechner, passend zu dessen Eintrag auf casoon.de; die Breadcrumbs nennen den kurzen Seitennamen ohne „— Kreditrechner“.
 - **Sicherheit:** Das Skript für den gespeicherten Dunkelmodus liegt als Datei vor statt inline im `<head>`; inline lief es vor dem CSP-Meta-Tag und damit ungeschützt.
 - **Sicherheit:** Die Content-Security-Policy kommt als Meta-Tag mit Hashes statt als Header; vorher blockierte sie die Hydration, und die App blieb im Deployment ohne Interaktion.
 - **CI:** Der E2E-Server startet mit `astro preview`.
