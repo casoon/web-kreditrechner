@@ -556,7 +556,11 @@ function navigateTo(tab: string) {
         Der Kreditrechner ist ein lokaler Finanzplanungssimulator — keine verbindliche Bankabrechnung oder Finanzberatung.
       </span>
       <span>Zukünftige Zinssätze sind Szenarioannahmen, keine Prognosen.</span>
-      <a href="https://solarrechner.casoon.de/" class="underline">Solarrechner für Photovoltaik und Speicher</a>
+      <span class="flex flex-wrap gap-x-4 gap-y-1">
+        <a href="https://solarrechner.casoon.de/" class="underline">Solarrechner für Photovoltaik und Speicher</a>
+        <span>Ein Projekt von <a href="https://www.casoon.de/" class="underline">CASOON – Webentwicklung Rostock</a></span>
+        <a href="https://www.casoon.de/impressum/" class="underline">Impressum</a>
+      </span>
     </footer>
   </div>
 </div>
