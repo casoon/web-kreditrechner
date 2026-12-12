@@ -3,8 +3,15 @@ import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
+// Body text font, preloaded so the first paint does not wait for the stylesheet.
+import interLatin400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 import '../styles/app.css';
-import { Schema, SchemaGraph, WebPageSchema } from '@casoon/astro-structured-data/components';
+import {
+  Schema,
+  SchemaGraph,
+  SoftwareAppSchema,
+  WebPageSchema,
+} from '@casoon/astro-structured-data/components';
 
 interface Props {
   title?: string;
@@ -25,6 +32,10 @@ const {
 const home = new URL('/', Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const website = new URL('/#website', Astro.site).href;
+const app = new URL('/#app', Astro.site).href;
+const isHome = Astro.url.pathname === '/';
+const showBreadcrumb = !isHome && !noindex;
+const breadcrumbId = `${canonical}#breadcrumb`;
 // Same author and publisher nodes as on casoon.de, so the graphs of both sites connect.
 const personId = 'https://www.casoon.de/joern-seidel/#person';
 const organizationId = 'https://www.casoon.de/#organization';
@@ -51,6 +62,7 @@ const dates = (
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={interLatin400} as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/vendor/chartlet.css" />
     <script is:inline src="/theme-init.js"></script>
   </head>
@@ -99,6 +111,7 @@ const dates = (
         '@type': 'WebSite',
         '@id': website,
         name: 'Kreditrechner',
+        alternateName: 'Kredit- und Anschlussfinanzierungsrechner',
         url: home,
         description:
           'Kostenloser Simulator für Kredite und Anschlussfinanzierungen. Rechnet Restschuld, Zinsbindung und Anschlusszinsen über die ganze Laufzeit, 100 % lokal im Browser; ohne Anmeldung, Tracking oder Vermittlung von Angeboten.',
@@ -124,12 +137,33 @@ const dates = (
       dateModified={dates?.modified}
       author={{ name: 'Jörn Seidel', type: 'Person', id: personId }}
       publisher={{ name: 'CASOON', id: organizationId, url: 'https://www.casoon.de/' }}
+      mainEntity={isHome ? { id: app } : undefined}
+      breadcrumb={showBreadcrumb ? { id: breadcrumbId } : undefined}
       robots={noindex ? 'noindex' : undefined}
     />
-    {Astro.url.pathname !== '/' && !noindex && (
+    {isHome && (
+      <SoftwareAppSchema
+        type="WebApplication"
+        id={app}
+        name="Kreditrechner"
+        description={description}
+        url={home}
+        applicationCategory="FinanceApplication"
+        operatingSystem="Web"
+        inLanguage="de"
+        price={0}
+        priceCurrency="EUR"
+        author={{ id: personId }}
+        publisher={{ id: organizationId }}
+        isPartOf={{ id: website }}
+        meta={false}
+      />
+    )}
+    {showBreadcrumb && (
       <Schema
         item={{
           '@type': 'BreadcrumbList',
+          '@id': breadcrumbId,
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Kreditrechner', item: home },
             { '@type': 'ListItem', position: 2, name: breadcrumbName, item: canonical },

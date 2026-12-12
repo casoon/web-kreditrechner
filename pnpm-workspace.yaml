@@ -26,9 +26,9 @@ catalog:
   "@casoon/lightweight-pdf": 0.3.1
 
   # Site files, JSON-LD and post-build audit
-  "@casoon/astro-post-audit": ^0.12.0
+  "@casoon/astro-post-audit": ^0.14.2
   "@casoon/astro-site-files": ^0.9.1
-  "@casoon/astro-structured-data": ^2.10.0
+  "@casoon/astro-structured-data": ^2.14.1
 
   # Open Graph image at build time (HTML to SVG to PNG)
   satori: ^0.63.2

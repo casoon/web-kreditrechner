@@ -23,11 +23,15 @@ und [Semantic Versioning](https://semver.org/lang/de/). Vor 1.0 kann sich der Fu
 
 - **Demo:** Das Eigenheim-Demo rechnet mit den Daten aus dem Finanzierungsreport vom 02.12.2026: Hauptdarlehen mit Tilgung seit Dezember 2017, KfW 124 seit 2019, bestätigte Banksalden als Ausgangspunkt, Anschluss ab 2033. Neu ist das Demo „Hauskauf ab 2027“ mit Zinsen vom Dezember 2026.
 - **Projekt:** Die App heißt jetzt „Kreditrechner“ statt „Finanzierungsstudio“; Exportdateien heißen `kreditrechner-*.json`. Gespeicherte Projekte bleiben erhalten.
+- **Ladezeit:** Die Hauptschrift wird vorab geladen, und Dateien mit Inhalts-Hash unter `/_astro/` dürfen ein Jahr im Browser-Cache bleiben.
+- **SEO:** Das JSON-LD der Startseite beschreibt den Rechner als kostenlose `WebApplication` (Finanzanwendung); die Breadcrumbs sind über `@id` mit ihrer Seite verknüpft, und Veröffentlichungs- und Änderungsdatum tragen die Uhrzeit des Commits statt Mitternacht.
 - **Contributors:** Nach jedem Build prüft `@casoon/astro-post-audit` SEO, Links, Barrierefreiheit und HTML; Fehler brechen den Build ab.
+- **Contributors:** `@casoon/astro-post-audit` 0.14 und `@casoon/astro-structured-data` 2.14; das Audit prüft zusätzlich Schriften, Cache-Regeln, JavaScript- und CSS-Umfang, DSGVO-Risiken und Sichtbarkeit für KI-Suche.
 
 ### Fixed
 
 - **Barrierefreiheit:** Die Diagrammtitel der Übersicht sind Überschriften zweiter Ebene; die Gliederung springt nicht mehr von h1 auf h3.
+- **Barrierefreiheit:** Die Leiste mit Projekt und Bereich ist auf jeder Bildschirmbreite der Kopfbereich (`banner`) der App; vorher fehlte er auf breiten Bildschirmen. Der Schrägstrich zwischen Projekt und Bereich ist für Screenreader ausgeblendet.
 - **Barrierefreiheit:** Die Seitenleiste der App ist als Hauptnavigation ausgezeichnet, die Leiste mit Projekt und Bereich als eigene Region; Screenreader finden beide über die Landmarken.
 - **Darlehen:** Die Überschrift „Abweichung zum Bankauszug“ hat jetzt ausreichenden Kontrast (WCAG 2.2 AA).
 - **Demo:** Veraltete Demo-Projekte im Browserspeicher werden beim Laden durch die aktuelle Fassung ersetzt; eigene Projekte bleiben unverändert.

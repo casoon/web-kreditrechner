@@ -47,6 +47,10 @@ export default defineConfig({
       generateMeta: true,
       siteName: 'Kreditrechner',
       locale: 'de_DE',
+      // Dates without time or zone are completed in German time, not UTC (required from 3.0).
+      timeZone: 'Europe/Berlin',
+      // The site is a web app; the build hints at schema types such a site usually carries.
+      siteProfile: 'software',
     }),
     siteFiles({
       sitemap: {
@@ -99,6 +103,7 @@ export default defineConfig({
     postAudit({
       preset: 'standard',
       failOn: 'errors',
+      aiVisibility: true,
       hints: { sourceFiles: true },
       // Production gate: canonical, og:url and sitemap use the `site` origin, no local hosts.
       goLive: { enabled: true, forbiddenDomains: ['localhost', '127.0.0.1'] },
@@ -109,18 +114,18 @@ export default defineConfig({
         structured_data: { check_json_ld: true },
         structured_data_graph: { enabled: true },
         crawl_budget: { enabled: true },
-        privacy_security: { enabled: true },
+        privacy_security: { enabled: true, gdpr: true },
+        fonts: { enabled: true },
+        asset_cache: { enabled: true },
+        js_bloat: { enabled: true },
+        css_architecture: { enabled: true },
         content_quality: { detect_duplicate_titles: true, detect_duplicate_descriptions: true },
         links: { check_fragments: true, detect_orphan_pages: true },
         headings: { no_skip: true },
         severity: {
-          // Outbound source links (KfW, GitHub …), not resources the page loads.
-          'privacy-security/third-party-domains': 'info',
           // public/theme-init.js sets the stored dark theme before the first paint; deferred it
           // would flash the light theme.
           'render-blocking/sync-head-scripts': 'info',
-          // Astro's island bootstrap scripts, allowed by their SHA-256 hashes in the CSP meta tag.
-          'privacy-security/csp-readiness-inline-script': 'info',
         },
       },
     }),

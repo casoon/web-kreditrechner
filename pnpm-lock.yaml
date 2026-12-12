@@ -19,14 +19,14 @@ catalogs:
       specifier: ^2.3.14
       version: 2.6.9
     '@casoon/astro-post-audit':
-      specifier: ^0.12.0
-      version: 0.12.0
+      specifier: ^0.14.2
+      version: 0.14.2
     '@casoon/astro-site-files':
       specifier: ^0.9.1
       version: 0.9.1
     '@casoon/astro-structured-data':
-      specifier: ^2.10.0
-      version: 2.10.0
+      specifier: ^2.14.1
+      version: 2.14.1
     '@casoon/chartlet':
       specifier: 0.28.0
       version: 0.28.0
@@ -103,7 +103,7 @@ importers:
         version: 0.9.1(astro@7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@casoon/astro-structured-data':
         specifier: 'catalog:'
-        version: 2.10.0(astro@7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 2.14.1(astro@7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@casoon/chartlet':
         specifier: 'catalog:'
         version: 0.28.0(astro@7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -140,7 +140,7 @@ importers:
         version: 0.9.12(prettier@3.10.1)(typescript@5.9.3)
       '@casoon/astro-post-audit':
         specifier: 'catalog:'
-        version: 0.12.0(astro@7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 0.14.2(astro@7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@resvg/resvg-js':
         specifier: 'catalog:'
         version: 2.6.2
@@ -433,8 +433,8 @@ packages:
     resolution: {integrity: sha512-CuNiSqg7+e1cO/GjffyMOm5Tt2jUF9CWHHnvQ/UkqvtkGfHdgwEC0wpmq7fkN3gxwpRnrAN0WzO3vREKmNolMQ==}
     engines: {node: '>=18'}
 
-  '@casoon/astro-post-audit@0.12.0':
-    resolution: {integrity: sha512-NxtBTR3qPdIuZo9HJA0ylZj1rjpjvIRBmBWX/CzbTuqxN5scuIRskAiE9XCNbjLHtjvIfWtKanF9tKYjEn3AlA==}
+  '@casoon/astro-post-audit@0.14.2':
+    resolution: {integrity: sha512-offFuTml62aidRxQTkwi+j4Jnneooi4iMv5v4DiwaNcSsQG6M5A4hKvHqxqVBsm5QO9Ma9WexzNFaql096OEOQ==}
     engines: {node: '>=18'}
     cpu: [x64, arm64]
     os: [darwin, linux, win32]
@@ -450,8 +450,8 @@ packages:
       astro:
         optional: true
 
-  '@casoon/astro-structured-data@2.10.0':
-    resolution: {integrity: sha512-Uho9lZq9I3op1gxg0slq7feHcZdLtOVnx4/krcYmm99nGkr4zsLnLq8rmI/8Zt7sEVPaVcvgxanmEVnLcLrfYA==}
+  '@casoon/astro-structured-data@2.14.1':
+    resolution: {integrity: sha512-i6Phyc5JCCBt1Zp0BnJ3FFpa6X85Q2vPmTBNC8RRZ7GfGf8Hnw4U+HGr0nFdL8uy0mEjAHYFk+bJbpDHVh5tlw==}
     engines: {node: '>=18'}
     peerDependencies:
       astro: ^5.0.0 || ^6.0.0 || ^7.0.0
@@ -486,6 +486,10 @@ packages:
         optional: true
       vue:
         optional: true
+
+  '@casoon/structured-data-wasm@0.2.0':
+    resolution: {integrity: sha512-AjEDoJ45VSzm9ti1AhvFXAJNrwUn0EIz9haqEzQ85N+jY9AVaTxWmQjwmUFQM0tL5Qwuo2WSkAAMxJu4Fq3YGQ==}
+    engines: {node: '>=22.12.0'}
 
   '@clack/core@1.6.0':
     resolution: {integrity: sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA==}
@@ -3213,7 +3217,7 @@ snapshots:
     dependencies:
       fontkitten: 1.0.3
 
-  '@casoon/astro-post-audit@0.12.0(astro@7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@casoon/astro-post-audit@0.14.2(astro@7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       astro: 7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
@@ -3221,8 +3225,9 @@ snapshots:
     optionalDependencies:
       astro: 7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
-  '@casoon/astro-structured-data@2.10.0(astro@7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@casoon/astro-structured-data@2.14.1(astro@7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
+      '@casoon/structured-data-wasm': 0.2.0
       astro: 7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
       schema-dts: 2.1.0
       zod: 4.6.7
@@ -3236,6 +3241,8 @@ snapshots:
   '@casoon/opengrid@0.20.2(svelte@5.59.2)':
     optionalDependencies:
       svelte: 5.59.2
+
+  '@casoon/structured-data-wasm@0.2.0': {}
 
   '@clack/core@1.6.0':
     dependencies:

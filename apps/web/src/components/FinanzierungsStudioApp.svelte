@@ -307,8 +307,8 @@ function navigateTo(tab: string) {
 </script>
 
 <div class="min-h-screen flex flex-col lg:flex-row">
-  <!-- Mobile top bar -->
-  <header
+  <!-- Mobile top bar; the banner landmark is the area bar, which shows at every width -->
+  <div
     class="lg:hidden flex items-center justify-between px-4 py-3 text-white"
     style="background-color: var(--color-nav);"
   >
@@ -327,7 +327,7 @@ function navigateTo(tab: string) {
     >
       {mobileNavOpen ? 'Schließen' : 'Menü'}
     </button>
-  </header>
+  </div>
 
   <!-- Sidebar (PDF Dunkelpetrol #183d3b) -->
   <nav
@@ -438,19 +438,18 @@ function navigateTo(tab: string) {
   <!-- Main Workspace -->
   <div class="flex-1 flex flex-col min-w-0">
     <!-- Top Breadcrumb Bar (PDF) -->
-    <div
-      role="region"
+    <header
       aria-label="Aktueller Bereich"
       class="flex flex-wrap items-center justify-between gap-2 px-6 py-3.5 text-sm"
       style="background-color: var(--color-card); border-bottom: 1px solid var(--color-line);"
     >
       <div class="flex items-center gap-2">
         <span style="color: var(--color-muted);">{activeProject.name}</span>
-        <span style="color: var(--color-line);">/</span>
+        <span aria-hidden="true" style="color: var(--color-line);">/</span>
         <span class="font-semibold">{activeTabLabel}</span>
       </div>
       <span class="fs-badge fs-badge-confirmed">Modellrechnung • EUR</span>
-    </div>
+    </header>
 
     <main id="main-content" class="flex-1 p-5 lg:p-7 max-w-6xl w-full mx-auto">
       {#if activeTab === 'overview'}
